@@ -14,7 +14,7 @@ export function SignatureProjectsSection() {
       <Link
         key={cat.slug}
         href={`/projects/${cat.slug}`}
-        className={`group relative z-10 ${colClass} flex flex-col opacity-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#79502D]`}
+        className={`group relative z-10 ${colClass} flex flex-col opacity-100 cursor-pointer active:scale-[0.99] transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#79502D]`}
       >
         <div
           className={`relative ${aspectClass} w-full overflow-hidden bg-[#EAD9C2]`}
@@ -62,32 +62,32 @@ export function SignatureProjectsSection() {
     <section
       id="signature-projects"
       aria-label="Our Signature Projects"
-      className="relative z-20 w-full py-24 sm:py-32 lg:py-36 bg-[#F8EFE2] text-[#352219] border-t border-[#352219]/10 overflow-x-clip"
+      className="relative z-20 w-full py-14 sm:py-24 lg:py-36 bg-[#F8EFE2] text-[#352219] border-t border-[#352219]/10 overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="max-w-3xl mb-16 sm:mb-20 lg:mb-24 opacity-100">
-          <div className="inline-flex items-center gap-3 mb-5">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="max-w-3xl mb-10 sm:mb-16 lg:mb-24 opacity-100">
+          <div className="inline-flex items-center gap-3 mb-4 sm:mb-5">
             <span className="text-[11px] tracking-[0.26em] uppercase text-[#79502D] font-medium">
               Our Signature Projects
             </span>
             <span className="w-12 h-px bg-[#A77B48]/70" />
           </div>
 
-          <h2 className="font-serif text-[clamp(2.8rem,5.8vw,5rem)] font-light leading-[1.02] text-[#352219]">
+          <h2 className="font-serif text-[clamp(2.2rem,5.8vw,5rem)] font-light leading-[1.04] text-[#352219]">
             From Vision to Reality.
             <span className="block italic text-[#79502D] mt-1">
               Every Project. A Story.
             </span>
           </h2>
 
-          <p className="mt-6 text-sm sm:text-base lg:text-[17px] text-[#352219]/75 leading-relaxed max-w-xl font-light">
+          <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-[17px] text-[#352219]/75 leading-relaxed max-w-xl font-light">
             Explore our collection of distinctive wooden structures,
             architectural finishes and outdoor spaces, brought to life through
             craftsmanship.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-14 lg:gap-y-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-10 sm:gap-y-14 lg:gap-y-20">
           {renderCard(SIGNATURE_CATEGORIES[0], "aspect-[16/10]", "lg:col-span-7")}
           {renderCard(SIGNATURE_CATEGORIES[1], "aspect-[4/3] lg:aspect-[5/4]", "lg:col-span-5")}
 

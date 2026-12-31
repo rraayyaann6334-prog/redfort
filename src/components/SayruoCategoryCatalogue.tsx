@@ -99,7 +99,7 @@ export function SayruoCategoryCatalogue({
       {/* Classification Filter & Product Grid */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-center gap-2.5 pb-8 border-b border-[#352219]/12 mb-10">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-2.5 pb-6 sm:pb-8 border-b border-[#352219]/12 mb-8 sm:mb-10 overflow-x-auto touch-pan-x no-scrollbar">
             {groups.map((grp) => {
               const active = grp === filter;
               return (
@@ -107,7 +107,7 @@ export function SayruoCategoryCatalogue({
                   key={grp}
                   type="button"
                   onClick={() => setFilter(grp)}
-                  className={`px-4 py-2 text-[11px] tracking-[0.16em] uppercase border transition-colors ${
+                  className={`shrink-0 px-4 py-2 text-[11px] tracking-[0.16em] uppercase border transition-colors ${
                     active
                       ? "bg-[#352219] text-[#F8EFE2] border-[#352219]"
                       : "bg-transparent text-[#352219]/80 border-[#352219]/20 hover:border-[#79502D]"
@@ -119,14 +119,14 @@ export function SayruoCategoryCatalogue({
             })}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {visible.map((product) => (
               <Link
                 key={product.id}
                 href={`/products/${product.id}`}
                 className="group flex flex-col bg-[#F8EFE2] border border-[#352219]/15 hover:border-[#79502D] transition-colors"
               >
-                <div className="aspect-[4/3] w-full bg-white p-5 flex items-center justify-center overflow-hidden">
+                <div className="aspect-[4/3] w-full bg-white p-3 sm:p-5 flex items-center justify-center overflow-hidden">
                   <img
                     src={product.image}
                     alt={`SAYRUO ${product.code}`}
@@ -134,28 +134,28 @@ export function SayruoCategoryCatalogue({
                     className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="p-5 flex-1 flex flex-col justify-between border-t border-[#352219]/10">
+                <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between border-t border-[#352219]/10">
                   <div>
-                    <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                      <span className="text-[10px] tracking-[0.18em] uppercase text-[#A77B48]">
+                    <div className="flex items-baseline justify-between gap-2 mb-1 sm:mb-1.5">
+                      <span className="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#A77B48] truncate">
                         {product.group}
                       </span>
-                      <span className="text-[10px] text-[#352219]/45">
+                      <span className="text-[9px] sm:text-[10px] text-[#352219]/45 shrink-0">
                         p. {String(product.brochurePage).padStart(2, "0")}
                       </span>
                     </div>
-                    <h2 className="font-serif text-3xl font-normal text-[#352219]">
+                    <h2 className="font-serif text-xl sm:text-3xl font-normal text-[#352219] truncate">
                       {product.code}
                     </h2>
                     {product.dimensions && (
-                      <p className="mt-1 text-sm text-[#79502D] font-medium">
+                      <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-[#79502D] font-medium truncate">
                         {product.dimensions}
                       </p>
                     )}
                   </div>
-                  <div className="mt-5 pt-3 border-t border-[#352219]/10 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#352219] group-hover:text-[#79502D] transition-colors">
+                  <div className="mt-3 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[#352219]/10 flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#352219] group-hover:text-[#79502D] transition-colors">
                     <span>View Product</span>
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.5} />
                   </div>
                 </div>
               </Link>

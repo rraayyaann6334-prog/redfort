@@ -18,23 +18,23 @@ export function SayruoShowroomSection() {
     <section
       id="sayruo-showroom"
       aria-label="SAYRUO Outdoor Collection"
-      className="relative z-20 w-full py-24 sm:py-32 lg:py-36 bg-[#EAD9C2]/45 text-[#352219] border-t border-[#352219]/12 overflow-x-clip"
+      className="relative z-20 w-full py-14 sm:py-24 lg:py-36 bg-[#EAD9C2]/45 text-[#352219] border-t border-[#352219]/12 overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {/* Showroom Intro */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end pb-16 border-b border-[#352219]/12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-10 sm:pb-16 border-b border-[#352219]/12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-3 mb-5">
+            <div className="inline-flex items-center gap-3 mb-4 sm:mb-5">
               <span className="text-[11px] tracking-[0.26em] uppercase text-[#79502D] font-medium">
                 The Outdoor Collection
               </span>
               <span className="w-12 h-px bg-[#A77B48]/70" />
             </div>
 
-            <h2 className="font-serif text-[clamp(3.2rem,6.5vw,5.8rem)] font-light leading-[0.95] tracking-[0.04em] text-[#352219]">
+            <h2 className="font-serif text-[clamp(2.8rem,6.5vw,5.8rem)] font-light leading-[0.95] tracking-[0.04em] text-[#352219]">
               {SAYRUO_META.brand}
             </h2>
-            <p className="font-serif italic text-2xl sm:text-3xl text-[#79502D] mt-2">
+            <p className="font-serif italic text-xl sm:text-3xl text-[#79502D] mt-2">
               {SAYRUO_META.tagline}
             </p>
           </div>
@@ -49,10 +49,10 @@ export function SayruoShowroomSection() {
               <span>UAE Stockist — {SAYRUO_META.stockist}</span>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 href="/sayruo"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#352219] text-[#F8EFE2] text-xs tracking-[0.18em] uppercase hover:bg-[#79502D] transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#352219] text-[#F8EFE2] text-xs tracking-[0.18em] uppercase hover:bg-[#79502D] transition-colors"
               >
                 <span>Explore Collection</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
@@ -60,7 +60,7 @@ export function SayruoShowroomSection() {
               <a
                 href={SAYRUO_META.catalogPdf}
                 download="SAYRUO-Catalogue.pdf"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 border border-[#352219]/35 text-[#352219] text-xs tracking-[0.18em] uppercase hover:bg-[#F8EFE2] transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 border border-[#352219]/35 text-[#352219] text-xs tracking-[0.18em] uppercase hover:bg-[#F8EFE2] transition-colors"
               >
                 <Download className="w-4 h-4" strokeWidth={1.5} />
                 <span>Download Catalogue</span>
@@ -69,14 +69,14 @@ export function SayruoShowroomSection() {
           </div>
         </div>
 
-        {/* 4 Main Product Collections (Decking most prominent) */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        {/* 4 Main Product Collections (Decking most prominent; 2-col on mobile) */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-12 gap-x-3.5 gap-y-8 sm:gap-8 lg:gap-10">
           {SAYRUO_COLLECTIONS.map((col, idx) => (
             <Link
               key={col.slug}
               href={`/sayruo/${col.slug}`}
               className={`group flex flex-col ${
-                idx === 0 ? "lg:col-span-6" : "lg:col-span-2"
+                idx === 0 ? "col-span-2 lg:col-span-6" : "col-span-1 lg:col-span-2"
               }`}
             >
               <div
@@ -91,12 +91,12 @@ export function SayruoShowroomSection() {
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
               </div>
-              <div className="pt-4 pb-2 border-b border-[#352219]/15 flex items-baseline justify-between gap-2">
-                <div>
-                  <span className="text-[10px] tracking-[0.2em] text-[#A77B48] block mb-1">
+              <div className="pt-3 sm:pt-4 pb-2 border-b border-[#352219]/15 flex items-baseline justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.18em] text-[#A77B48] block mb-0.5 sm:mb-1 truncate">
                     {col.number} · {col.profileCount} Profiles
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#352219] group-hover:text-[#79502D] transition-colors">
+                  <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-light text-[#352219] group-hover:text-[#79502D] transition-colors truncate">
                     {col.title}
                   </h3>
                 </div>
@@ -105,7 +105,7 @@ export function SayruoShowroomSection() {
                   strokeWidth={1.4}
                 />
               </div>
-              <p className="mt-2 text-xs text-[#352219]/70 leading-relaxed">
+              <p className="mt-2 text-[11px] sm:text-xs text-[#352219]/70 leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {col.subtitle}
               </p>
             </Link>

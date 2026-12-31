@@ -87,8 +87,10 @@ export function HeroSection() {
       lastDrawnIndex = resolved;
     };
 
+    const isMobile = window.innerWidth < 768;
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mobileNow = window.innerWidth < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, mobileNow ? 1.5 : 2);
       const w = window.innerWidth;
       const h = window.innerHeight;
       const nextW = Math.round(w * dpr);
@@ -106,8 +108,8 @@ export function HeroSection() {
       if (isDisposed) return;
 
       const diff = targetProgress - currentProgress;
-      // Smooth, responsive lerp with subtle cinematic settling
-      currentProgress += diff * 0.16;
+      // Slightly snappier response on touch devices; smooth cinematic settling on desktop
+      currentProgress += diff * (isMobile ? 0.22 : 0.16);
 
       if (Math.abs(diff) < 0.0005) {
         currentProgress = targetProgress;
@@ -183,8 +185,8 @@ export function HeroSection() {
         if (!seen.has(i)) queue.push(i);
       }
 
-      // 3. Load progressively in controlled concurrent batches of 6
-      const concurrency = 6;
+      // 3. Load progressively in controlled HTTP/2 concurrent batches
+      const concurrency = isMobile ? 8 : 12;
       let cursor = 0;
       const worker = async () => {
         while (!isDisposed && cursor < queue.length) {
@@ -227,7 +229,7 @@ export function HeroSection() {
       ref={trackRef}
       data-hero-track="true"
       aria-label="REDFORT Beachfront Villa Cinematic Showcase"
-      className="relative z-10 w-full h-[500svh] bg-espresso"
+      className="relative z-10 w-full h-[340svh] sm:h-[420svh] lg:h-[500svh] motion-reduce:h-[100svh] bg-espresso"
     >
       <div className="sticky top-0 left-0 w-full h-[100svh] overflow-hidden bg-espresso">
         <canvas

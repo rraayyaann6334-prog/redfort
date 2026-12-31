@@ -154,7 +154,7 @@ export function MaterialVisualizerSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(tab.id)}
-                  className={`px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase transition-colors border-b-2 -mb-[5px] ${
+                  className={`shrink-0 whitespace-nowrap px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase transition-colors border-b-2 -mb-[5px] ${
                     active
                       ? "border-[#79502D] text-[#352219] font-medium"
                       : "border-transparent text-[#352219]/60 hover:text-[#352219]"
@@ -203,10 +203,10 @@ export function MaterialVisualizerSection() {
                   />
                 </div>
 
-                <span className="pointer-events-none absolute top-4 left-4 px-3 py-1 bg-[#211D17]/65 text-[#F8EFE2] text-[10px] tracking-[0.18em] uppercase">
+                <span className="pointer-events-none absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-2.5 sm:px-3 py-1 bg-[#211D17]/65 text-[#F8EFE2] text-[9px] sm:text-[10px] tracking-[0.16em] uppercase">
                   {selected.name}
                 </span>
-                <span className="pointer-events-none absolute top-4 right-4 px-3 py-1 bg-[#211D17]/65 text-[#F8EFE2] text-[10px] tracking-[0.18em] uppercase">
+                <span className="pointer-events-none absolute top-2.5 right-2.5 sm:top-4 sm:right-4 px-2.5 sm:px-3 py-1 bg-[#211D17]/65 text-[#F8EFE2] text-[9px] sm:text-[10px] tracking-[0.16em] uppercase">
                   Original
                 </span>
 
@@ -240,7 +240,7 @@ export function MaterialVisualizerSection() {
             </div>
 
             {/* Right ~30%: Compact 3×4 Real Texture Swatch Grid */}
-            <div className="lg:col-span-4 flex flex-col justify-between gap-4 bg-[#EAD9C2]/35 border border-[#352219]/12 p-5">
+            <div className="lg:col-span-4 flex flex-col justify-between gap-4 bg-[#EAD9C2]/35 border border-[#352219]/12 p-4 sm:p-5">
               <div>
                 <p className="text-[10px] tracking-[0.22em] uppercase text-[#79502D] mb-0.5">
                   {isCladding ? "Wall Cladding" : "Decking"} Finishes · 12
@@ -309,7 +309,7 @@ export function MaterialVisualizerSection() {
                     href={`/contact?material=${encodeURIComponent(
                       `${isCladding ? "Wall Cladding" : "Decking"} - ${selected.name}`
                     )}`}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#79502D] text-[#F8EFE2] text-[11px] tracking-[0.16em] uppercase hover:bg-[#352219] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 bg-[#79502D] text-[#F8EFE2] text-[11px] tracking-[0.16em] uppercase hover:bg-[#352219] transition-colors"
                   >
                     <span>Enquire About This Material</span>
                     <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -318,7 +318,7 @@ export function MaterialVisualizerSection() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-[#352219]/25 text-[#352219] text-[10px] tracking-[0.16em] uppercase hover:bg-[#F8EFE2] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 border border-[#352219]/25 text-[#352219] text-[10px] tracking-[0.16em] uppercase hover:bg-[#F8EFE2] transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" strokeWidth={1.5} />
                     <span>Reset Comparison</span>

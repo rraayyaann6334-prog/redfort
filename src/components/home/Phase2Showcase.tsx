@@ -505,9 +505,9 @@ export function Phase2Showcase() {
       {/* =========================================================
           1. MAIN ARCHITECTURAL SHOWCASE (65-70% Left Photo + Right Intro)
           ========================================================= */}
-      <div className="ws-top-showcase relative grid grid-cols-1 lg:grid-cols-12 items-center min-h-[540px] lg:min-h-[600px]">
+      <div className="ws-top-showcase relative grid grid-cols-1 lg:grid-cols-12 items-center lg:min-h-[600px]">
         {/* Left Architectural Photograph — Stacked 600ms Cinematic Crossfade */}
-        <div className="ws-hero-media relative lg:col-span-8 h-[360px] sm:h-[460px] lg:h-[600px] overflow-hidden bg-[#EAD9C2]">
+        <div className="ws-hero-media relative lg:col-span-8 h-[260px] sm:h-[380px] lg:h-[600px] overflow-hidden bg-[#EAD9C2]">
           {SERVICES.map((item) => {
             const isActive = item.id === activeId;
             return (
@@ -544,7 +544,7 @@ export function Phase2Showcase() {
         </div>
 
         {/* Right Brand Introduction */}
-        <div className="lg:col-span-4 px-6 sm:px-10 lg:pl-4 lg:pr-12 xl:pr-16 py-12 lg:py-16 text-center flex flex-col items-center">
+        <div className="lg:col-span-4 px-5 sm:px-10 lg:pl-4 lg:pr-12 xl:pr-16 py-8 sm:py-10 lg:py-16 text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-3 mb-5">
             <span className="w-8 h-px bg-[#A77B48]/70" />
             <span className="text-[11px] tracking-[0.24em] uppercase text-[#352219]/80 font-medium">
@@ -588,7 +588,7 @@ export function Phase2Showcase() {
           <div
             role="tablist"
             aria-label="Service Categories"
-            className="flex lg:grid lg:grid-cols-12 overflow-x-auto no-scrollbar divide-x divide-[#352219]/10 snap-x snap-mandatory"
+            className="flex lg:grid lg:grid-cols-12 overflow-x-auto touch-pan-x no-scrollbar divide-x divide-[#352219]/10 snap-x snap-mandatory"
           >
             {SERVICES.map((item) => {
               const isSelected = item.id === activeId;
@@ -599,7 +599,7 @@ export function Phase2Showcase() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectService(item.id)}
-                  className={`ws-nav-item relative shrink-0 w-[108px] sm:w-[116px] lg:w-auto snap-start py-5 px-2 flex flex-col items-center justify-start text-center transition-colors duration-300 focus:outline-none ${
+                  className={`ws-nav-item relative shrink-0 w-[96px] sm:w-[112px] lg:w-auto snap-start py-4 lg:py-5 px-2 flex flex-col items-center justify-start text-center transition-colors duration-300 focus:outline-none ${
                     isSelected
                       ? "text-[#352219] bg-[#EAD9C2]/45"
                       : "text-[#79502D]/85 hover:text-[#352219] hover:bg-[#EAD9C2]/25"
@@ -636,7 +636,7 @@ export function Phase2Showcase() {
       {/* =========================================================
           3. DYNAMIC FEATURED SERVICE PANEL
           ========================================================= */}
-      <div className="ws-featured-panel mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+      <div className="ws-featured-panel mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-20">
         <div
           role="tabpanel"
           aria-label={service.featuredTitle}
@@ -676,7 +676,7 @@ export function Phase2Showcase() {
             <button
               type="button"
               onClick={() => setDetailOpen(true)}
-              className="group mt-6 inline-flex items-center gap-3 px-6 py-3 bg-[#79502D] text-[#F8EFE2] text-[11px] tracking-[0.18em] uppercase hover:bg-[#352219] transition-colors duration-300"
+              className="group mt-5 sm:mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 sm:py-3 bg-[#79502D] text-[#F8EFE2] text-[11px] tracking-[0.18em] uppercase hover:bg-[#352219] transition-colors duration-300"
             >
               <span>{service.ctaLabel}</span>
               <ArrowRight
@@ -733,8 +733,8 @@ export function Phase2Showcase() {
           </div>
 
           {/* Right 3 Related Project Photos + Circular Arrows */}
-          <div className="lg:col-span-5 flex items-center gap-3 sm:gap-4">
-            <div className="flex-1 grid grid-cols-3 gap-2.5 sm:gap-3.5">
+          <div className="lg:col-span-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <div className="flex-1 grid grid-cols-3 gap-2 sm:gap-3.5">
               {visibleGallery.map((photo, idx) => (
                 <button
                   key={`${service.id}-${galleryOffset}-${idx}`}
@@ -747,14 +747,14 @@ export function Phase2Showcase() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(max-width: 1024px) 30vw, 15vw"
+                    sizes="(max-width: 1024px) 31vw, 15vw"
                     className="object-cover arch-image-zoom transition-opacity duration-500"
                   />
                 </button>
               ))}
             </div>
 
-            <div className="flex flex-col gap-2 shrink-0">
+            <div className="flex flex-row sm:flex-col justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => rotateGallery("next")}
