@@ -1,0 +1,722 @@
+[
+  {
+    "id": "p8-1-k21-145d",
+    "code": "K21-145D",
+    "category": "decking",
+    "group": "Classic hollow boards",
+    "dimensions": "21 × 145 mm",
+    "brochurePage": 8,
+    "image": "/sayruo/decking/p8-1-k21-145d.jpeg",
+    "diagram": "/sayruo/decking/p8-1-k21-145d-section.png"
+  },
+  {
+    "id": "p8-2-k21-145e",
+    "code": "K21-145E",
+    "category": "decking",
+    "group": "Classic hollow boards",
+    "dimensions": "21 × 145 mm",
+    "brochurePage": 8,
+    "image": "/sayruo/decking/p8-2-k21-145e.jpeg",
+    "diagram": "/sayruo/decking/p8-2-k21-145e-section.png"
+  },
+  {
+    "id": "p8-3-k25-140h",
+    "code": "K25-140H",
+    "category": "decking",
+    "group": "Classic hollow boards",
+    "dimensions": "25 × 140 mm",
+    "brochurePage": 8,
+    "image": "/sayruo/decking/p8-3-k25-140h.jpeg",
+    "diagram": "/sayruo/decking/p8-3-k25-140h-section.png"
+  },
+  {
+    "id": "p8-4-k25-145",
+    "code": "K25-145",
+    "category": "decking",
+    "group": "Classic hollow boards",
+    "dimensions": "25 × 145 mm",
+    "brochurePage": 8,
+    "image": "/sayruo/decking/p8-4-k25-145.jpeg",
+    "diagram": "/sayruo/decking/p8-4-k25-145-section.png"
+  },
+  {
+    "id": "p9-1-dk21-145",
+    "code": "DK21-145",
+    "category": "decking",
+    "group": "Embossed hollow boards",
+    "dimensions": "21 × 145 mm",
+    "brochurePage": 9,
+    "image": "/sayruo/decking/p9-1-dk21-145.jpeg",
+    "diagram": "/sayruo/decking/p9-1-dk21-145-section.png"
+  },
+  {
+    "id": "p9-2-dk23-148",
+    "code": "DK23-148",
+    "category": "decking",
+    "group": "Embossed hollow boards",
+    "dimensions": "23 × 148 mm",
+    "brochurePage": 9,
+    "image": "/sayruo/decking/p9-2-dk23-148.jpeg",
+    "diagram": "/sayruo/decking/p9-2-dk23-148-section.png"
+  },
+  {
+    "id": "p9-3-dk25-140",
+    "code": "DK25-140",
+    "category": "decking",
+    "group": "Embossed hollow boards",
+    "dimensions": "25 × 140 mm",
+    "brochurePage": 9,
+    "image": "/sayruo/decking/p9-3-dk25-140.jpeg",
+    "diagram": "/sayruo/decking/p9-3-dk25-140-section.png"
+  },
+  {
+    "id": "p9-4-dk25-146",
+    "code": "DK25-146",
+    "category": "decking",
+    "group": "Embossed hollow boards",
+    "dimensions": "25 × 146 mm",
+    "brochurePage": 9,
+    "image": "/sayruo/decking/p9-4-dk25-146.jpeg",
+    "diagram": "/sayruo/decking/p9-4-dk25-146-section.png"
+  },
+  {
+    "id": "p10-1-db10-142",
+    "code": "DB10-142",
+    "category": "decking",
+    "group": "Embossed solid boards",
+    "dimensions": "10 × 142 mm",
+    "brochurePage": 10,
+    "image": "/sayruo/decking/p10-1-db10-142.jpeg",
+    "diagram": "/sayruo/decking/p10-1-db10-142-section.png"
+  },
+  {
+    "id": "p10-2-db20-140",
+    "code": "DB20-140",
+    "category": "decking",
+    "group": "Embossed solid boards",
+    "dimensions": "20 × 140 mm",
+    "brochurePage": 10,
+    "image": "/sayruo/decking/p10-2-db20-140.jpeg",
+    "diagram": "/sayruo/decking/p10-2-db20-140-section.png"
+  },
+  {
+    "id": "p10-3-db23-140",
+    "code": "DB23-140",
+    "category": "decking",
+    "group": "Embossed solid boards",
+    "dimensions": "23 × 140 mm",
+    "brochurePage": 10,
+    "image": "/sayruo/decking/p10-3-db23-140.jpeg",
+    "diagram": "/sayruo/decking/p10-3-db23-140-section.png"
+  },
+  {
+    "id": "p10-4-db25-140b",
+    "code": "DB25-140B",
+    "category": "decking",
+    "group": "Embossed solid boards",
+    "dimensions": "25 × 140 mm",
+    "brochurePage": 10,
+    "image": "/sayruo/decking/p10-4-db25-140b.jpeg",
+    "diagram": "/sayruo/decking/p10-4-db25-140b-section.png"
+  },
+  {
+    "id": "p11-1-cb23-138",
+    "code": "CB23-138",
+    "category": "decking",
+    "group": "Co-extruded solid boards",
+    "dimensions": "23 × 138 mm",
+    "brochurePage": 11,
+    "image": "/sayruo/decking/p11-1-cb23-138.jpeg",
+    "diagram": "/sayruo/decking/p11-1-cb23-138-section.png"
+  },
+  {
+    "id": "p11-2-cb23-138b",
+    "code": "CB23-138B",
+    "category": "decking",
+    "group": "Co-extruded solid boards",
+    "dimensions": "23 × 138 mm",
+    "brochurePage": 11,
+    "image": "/sayruo/decking/p11-2-cb23-138b.jpeg",
+    "diagram": "/sayruo/decking/p11-2-cb23-138b-section.png"
+  },
+  {
+    "id": "p11-3-cb23-210",
+    "code": "CB23-210",
+    "category": "decking",
+    "group": "Co-extruded solid boards",
+    "dimensions": "23 × 210 mm",
+    "brochurePage": 11,
+    "image": "/sayruo/decking/p11-3-cb23-210.jpeg",
+    "diagram": "/sayruo/decking/p11-3-cb23-210-section.png"
+  },
+  {
+    "id": "p12-1-cd22.5-145",
+    "code": "CD22.5-145",
+    "category": "decking",
+    "group": "Co-extruded hollow boards",
+    "dimensions": "22.5 × 145 mm",
+    "brochurePage": 12,
+    "image": "/sayruo/decking/p12-1-cd22.5-145.jpeg",
+    "diagram": "/sayruo/decking/p12-1-cd22.5-145-section.png"
+  },
+  {
+    "id": "p12-2-cd25-140",
+    "code": "CD25-140",
+    "category": "decking",
+    "group": "Co-extruded hollow boards",
+    "dimensions": "25 × 140 mm",
+    "brochurePage": 12,
+    "image": "/sayruo/decking/p12-2-cd25-140.jpeg",
+    "diagram": "/sayruo/decking/p12-2-cd25-140-section.png"
+  },
+  {
+    "id": "p12-3-ck23-138",
+    "code": "CK23-138",
+    "category": "decking",
+    "group": "Co-extruded hollow boards",
+    "dimensions": "23 × 138 mm",
+    "brochurePage": 12,
+    "image": "/sayruo/decking/p12-3-ck23-138.jpeg",
+    "diagram": "/sayruo/decking/p12-3-ck23-138-section.png"
+  },
+  {
+    "id": "p12-4-ck23-148",
+    "code": "CK23-148",
+    "category": "decking",
+    "group": "Co-extruded hollow boards",
+    "dimensions": "23 × 148 mm",
+    "brochurePage": 12,
+    "image": "/sayruo/decking/p12-4-ck23-148.jpeg",
+    "diagram": "/sayruo/decking/p12-4-ck23-148-section.png"
+  },
+  {
+    "id": "p12-5-ck23-138-t",
+    "code": "CK23-138-T",
+    "category": "decking",
+    "group": "Co-extruded hollow boards",
+    "dimensions": "23 × 138 mm",
+    "brochurePage": 12,
+    "image": "/sayruo/decking/p12-5-ck23-138-t.jpeg",
+    "diagram": "/sayruo/decking/p12-5-ck23-138-t-section.png"
+  },
+  {
+    "id": "p16-1-b21-146",
+    "code": "B21-146",
+    "category": "cladding",
+    "group": "Flat wall panels",
+    "dimensions": "21 × 146 mm",
+    "brochurePage": 16,
+    "image": "/sayruo/cladding/p16-1-b21-146.jpeg",
+    "diagram": "/sayruo/cladding/p16-1-b21-146-section.png"
+  },
+  {
+    "id": "p16-2-b21-154",
+    "code": "B21-154",
+    "category": "cladding",
+    "group": "Flat wall panels",
+    "dimensions": "21 × 154 mm",
+    "brochurePage": 16,
+    "image": "/sayruo/cladding/p16-2-b21-154.jpeg",
+    "diagram": "/sayruo/cladding/p16-2-b21-154-section.png"
+  },
+  {
+    "id": "p16-3-db21-156",
+    "code": "DB21-156",
+    "category": "cladding",
+    "group": "Flat wall panels",
+    "dimensions": "21 × 156 mm",
+    "brochurePage": 16,
+    "image": "/sayruo/cladding/p16-3-db21-156.jpeg",
+    "diagram": "/sayruo/cladding/p16-3-db21-156-section.png"
+  },
+  {
+    "id": "p16-4-cb21-174",
+    "code": "CB21-174",
+    "category": "cladding",
+    "group": "Flat wall panels",
+    "dimensions": "21 × 174 mm",
+    "brochurePage": 16,
+    "image": "/sayruo/cladding/p16-4-cb21-174.jpeg",
+    "diagram": "/sayruo/cladding/p16-4-cb21-174-section.png"
+  },
+  {
+    "id": "p16-5-cb13-140",
+    "code": "CB13-140",
+    "category": "cladding",
+    "group": "Flat wall panels",
+    "dimensions": "13 × 140 mm",
+    "brochurePage": 16,
+    "image": "/sayruo/cladding/p16-5-cb13-140.jpeg",
+    "diagram": "/sayruo/cladding/p16-5-cb13-140-section.png"
+  },
+  {
+    "id": "p17-1-k26-219",
+    "code": "K26-219",
+    "category": "cladding",
+    "group": "Classic fluted panels",
+    "dimensions": "26 × 219 mm",
+    "brochurePage": 17,
+    "image": "/sayruo/cladding/p17-1-k26-219.jpeg",
+    "diagram": "/sayruo/cladding/p17-1-k26-219-section.png"
+  },
+  {
+    "id": "p17-2-k28-219",
+    "code": "K28-219",
+    "category": "cladding",
+    "group": "Classic fluted panels",
+    "dimensions": "28 × 219 mm",
+    "brochurePage": 17,
+    "image": "/sayruo/cladding/p17-2-k28-219.jpeg",
+    "diagram": "/sayruo/cladding/p17-2-k28-219-section.png"
+  },
+  {
+    "id": "p18-1-ck25-219",
+    "code": "CK25-219",
+    "category": "cladding",
+    "group": "Co-extruded fluted panels",
+    "dimensions": "25 × 219 mm",
+    "brochurePage": 18,
+    "image": "/sayruo/cladding/p18-1-ck25-219.jpeg",
+    "diagram": "/sayruo/cladding/p18-1-ck25-219-section.png"
+  },
+  {
+    "id": "p18-2-ck26-219",
+    "code": "CK26-219",
+    "category": "cladding",
+    "group": "Co-extruded fluted panels",
+    "dimensions": "26 × 219 mm",
+    "brochurePage": 18,
+    "image": "/sayruo/cladding/p18-2-ck26-219.jpeg",
+    "diagram": "/sayruo/cladding/p18-2-ck26-219-section.png"
+  },
+  {
+    "id": "p18-3-ck26-176",
+    "code": "CK26-176",
+    "category": "cladding",
+    "group": "Co-extruded fluted panels",
+    "dimensions": "26 × 176 mm",
+    "brochurePage": 18,
+    "image": "/sayruo/cladding/p18-3-ck26-176.jpeg",
+    "diagram": "/sayruo/cladding/p18-3-ck26-176-section.png"
+  },
+  {
+    "id": "p18-4-ck26-176-b",
+    "code": "CK26-176-B",
+    "category": "cladding",
+    "group": "Co-extruded fluted panels",
+    "dimensions": "26 × 176 mm",
+    "brochurePage": 18,
+    "image": "/sayruo/cladding/p18-4-ck26-176-b.jpeg",
+    "diagram": "/sayruo/cladding/p18-4-ck26-176-b-section.png"
+  },
+  {
+    "id": "p18-5-ck24-226.5",
+    "code": "CK24-226.5",
+    "category": "cladding",
+    "group": "Co-extruded fluted panels",
+    "dimensions": "24 × 226.5 mm",
+    "brochurePage": 18,
+    "image": "/sayruo/cladding/p18-5-ck24-226.5.jpeg",
+    "diagram": "/sayruo/cladding/p18-5-ck24-226.5-section.png"
+  },
+  {
+    "id": "p21-1-k21-150",
+    "code": "K21-150",
+    "category": "fencing",
+    "group": "Classic fence boards",
+    "dimensions": "21 × 150 mm",
+    "brochurePage": 21,
+    "image": "/sayruo/fencing/p21-1-k21-150.jpeg",
+    "diagram": "/sayruo/fencing/p21-1-k21-150-section.png"
+  },
+  {
+    "id": "p21-2-k20-161",
+    "code": "K20-161",
+    "category": "fencing",
+    "group": "Classic fence boards",
+    "dimensions": "20 × 161 mm",
+    "brochurePage": 21,
+    "image": "/sayruo/fencing/p21-2-k20-161.jpeg",
+    "diagram": "/sayruo/fencing/p21-2-k20-161-section.jpeg"
+  },
+  {
+    "id": "p21-3-k21-169",
+    "code": "K21-169",
+    "category": "fencing",
+    "group": "Classic fence boards",
+    "dimensions": "21 × 169 mm",
+    "brochurePage": 21,
+    "image": "/sayruo/fencing/p21-3-k21-169.jpeg",
+    "diagram": "/sayruo/fencing/p21-3-k21-169-section.png"
+  },
+  {
+    "id": "p22-1-dk20-162",
+    "code": "DK20-162",
+    "category": "fencing",
+    "group": "Embossed fence boards",
+    "dimensions": "20 × 162 mm",
+    "brochurePage": 22,
+    "image": "/sayruo/fencing/p22-1-dk20-162.jpeg",
+    "diagram": "/sayruo/fencing/p22-1-dk20-162-section.png"
+  },
+  {
+    "id": "p22-2-dk20-162b",
+    "code": "DK20-162B",
+    "category": "fencing",
+    "group": "Embossed fence boards",
+    "dimensions": "20 × 162 mm",
+    "brochurePage": 22,
+    "image": "/sayruo/fencing/p22-2-dk20-162b.jpeg",
+    "diagram": "/sayruo/fencing/p22-2-dk20-162b-section.png"
+  },
+  {
+    "id": "p22-3-dk21-160",
+    "code": "DK21-160",
+    "category": "fencing",
+    "group": "Embossed fence boards",
+    "dimensions": "21 × 160 mm",
+    "brochurePage": 22,
+    "image": "/sayruo/fencing/p22-3-dk21-160.jpeg",
+    "diagram": "/sayruo/fencing/p22-3-dk21-160-section.png"
+  },
+  {
+    "id": "p23-1-ck20-90",
+    "code": "CK20-90",
+    "category": "fencing",
+    "group": "Co-extruded fence boards",
+    "dimensions": "20 × 90 mm",
+    "brochurePage": 23,
+    "image": "/sayruo/fencing/p23-1-ck20-90.jpeg",
+    "diagram": "/sayruo/fencing/p23-1-ck20-90-section.png"
+  },
+  {
+    "id": "p23-2-ck20-195",
+    "code": "CK20-195",
+    "category": "fencing",
+    "group": "Co-extruded fence boards",
+    "dimensions": "20 × 195 mm",
+    "brochurePage": 23,
+    "image": "/sayruo/fencing/p23-2-ck20-195.jpeg",
+    "diagram": "/sayruo/fencing/p23-2-ck20-195-section.png"
+  },
+  {
+    "id": "p23-3-ck20-150",
+    "code": "CK20-150",
+    "category": "fencing",
+    "group": "Co-extruded fence boards",
+    "dimensions": "20 × 150 mm",
+    "brochurePage": 23,
+    "image": "/sayruo/fencing/p23-3-ck20-150.jpeg",
+    "diagram": "/sayruo/fencing/p23-3-ck20-150-section.jpeg"
+  },
+  {
+    "id": "p23-4-ck20-150x",
+    "code": "CK20-150X",
+    "category": "fencing",
+    "group": "Co-extruded fence boards",
+    "dimensions": "20 × 150 mm",
+    "brochurePage": 23,
+    "image": "/sayruo/fencing/p23-4-ck20-150x.jpeg",
+    "diagram": "/sayruo/fencing/p23-4-ck20-150x-section.png"
+  },
+  {
+    "id": "p23-5-ck20-160",
+    "code": "CK20-160",
+    "category": "fencing",
+    "group": "Co-extruded fence boards",
+    "dimensions": "20 × 160 mm",
+    "brochurePage": 23,
+    "image": "/sayruo/fencing/p23-5-ck20-160.jpeg",
+    "diagram": "/sayruo/fencing/p23-5-ck20-160-section.png"
+  },
+  {
+    "id": "p23-6-ck20-196x",
+    "code": "CK20-196X",
+    "category": "fencing",
+    "group": "Co-extruded fence boards",
+    "dimensions": "20 × 196 mm",
+    "brochurePage": 23,
+    "image": "/sayruo/fencing/p23-6-ck20-196x.jpeg",
+    "diagram": "/sayruo/fencing/p23-6-ck20-196x-section.png"
+  },
+  {
+    "id": "p26-1-k25x50",
+    "code": "K25*50",
+    "category": "tubes",
+    "group": "Classic rectangular tubes",
+    "dimensions": "25 × 50 mm",
+    "brochurePage": 26,
+    "image": "/sayruo/tubes/p26-1-k25x50.jpeg",
+    "diagram": "/sayruo/tubes/p26-1-k25x50-section.png"
+  },
+  {
+    "id": "p26-2-k40-60",
+    "code": "K40-60",
+    "category": "tubes",
+    "group": "Classic rectangular tubes",
+    "dimensions": "40 × 60 mm",
+    "brochurePage": 26,
+    "image": "/sayruo/tubes/p26-2-k40-60.jpeg",
+    "diagram": "/sayruo/tubes/p26-2-k40-60-section.png"
+  },
+  {
+    "id": "p26-3-k40-80",
+    "code": "K40-80",
+    "category": "tubes",
+    "group": "Classic rectangular tubes",
+    "dimensions": "40 × 80 mm",
+    "brochurePage": 26,
+    "image": "/sayruo/tubes/p26-3-k40-80.jpeg",
+    "diagram": "/sayruo/tubes/p26-3-k40-80-section.png"
+  },
+  {
+    "id": "p26-4-k50-100",
+    "code": "K50-100",
+    "category": "tubes",
+    "group": "Classic rectangular tubes",
+    "dimensions": "50 × 100 mm",
+    "brochurePage": 26,
+    "image": "/sayruo/tubes/p26-4-k50-100.jpeg",
+    "diagram": "/sayruo/tubes/p26-4-k50-100-section.png"
+  },
+  {
+    "id": "p26-5-k50-100",
+    "code": "K50-100",
+    "category": "tubes",
+    "group": "Classic rectangular tubes",
+    "dimensions": "50 × 100 mm",
+    "brochurePage": 26,
+    "image": "/sayruo/tubes/p26-5-k50-100.jpeg",
+    "diagram": "/sayruo/tubes/p26-5-k50-100-section.png"
+  },
+  {
+    "id": "p27-1-k100-100",
+    "code": "K100-100",
+    "category": "tubes",
+    "group": "Large tube sections",
+    "dimensions": "100 × 100 mm",
+    "brochurePage": 27,
+    "image": "/sayruo/tubes/p27-1-k100-100.jpeg",
+    "diagram": "/sayruo/tubes/p27-1-k100-100-section.jpeg"
+  },
+  {
+    "id": "p27-2-k50-200",
+    "code": "K50-200",
+    "category": "tubes",
+    "group": "Large tube sections",
+    "dimensions": "50 × 200 mm",
+    "brochurePage": 27,
+    "image": "/sayruo/tubes/p27-2-k50-200.jpeg",
+    "diagram": "/sayruo/tubes/p27-2-k50-200-section.png"
+  },
+  {
+    "id": "p27-3-ck62-120",
+    "code": "CK62-120",
+    "category": "tubes",
+    "group": "Large tube sections",
+    "dimensions": "62 × 120 mm",
+    "brochurePage": 27,
+    "image": "/sayruo/tubes/p27-3-ck62-120.jpeg",
+    "diagram": "/sayruo/tubes/p27-3-ck62-120-section.png"
+  },
+  {
+    "id": "p27-4-ck100-300",
+    "code": "CK100-300",
+    "category": "tubes",
+    "group": "Large tube sections",
+    "dimensions": "100 × 300 mm",
+    "brochurePage": 27,
+    "image": "/sayruo/tubes/p27-4-ck100-300.jpeg",
+    "diagram": "/sayruo/tubes/p27-4-ck100-300-section.png"
+  },
+  {
+    "id": "p28-1-ck42-60",
+    "code": "CK42-60",
+    "category": "tubes",
+    "group": "Co-extruded tubes",
+    "dimensions": "42 × 60 mm",
+    "brochurePage": 28,
+    "image": "/sayruo/tubes/p28-1-ck42-60.jpeg",
+    "diagram": "/sayruo/tubes/p28-1-ck42-60-section.png"
+  },
+  {
+    "id": "p28-2-ck38x75",
+    "code": "CK38*75",
+    "category": "tubes",
+    "group": "Co-extruded tubes",
+    "dimensions": "38 × 75 mm",
+    "brochurePage": 28,
+    "image": "/sayruo/tubes/p28-2-ck38x75.jpeg",
+    "diagram": "/sayruo/tubes/p28-2-ck38x75-section.png"
+  },
+  {
+    "id": "p28-3-ck53-100",
+    "code": "CK53-100",
+    "category": "tubes",
+    "group": "Co-extruded tubes",
+    "dimensions": "53 × 100 mm",
+    "brochurePage": 28,
+    "image": "/sayruo/tubes/p28-3-ck53-100.jpeg",
+    "diagram": "/sayruo/tubes/p28-3-ck53-100-section.png"
+  },
+  {
+    "id": "p28-4-ck50-160",
+    "code": "CK50-160",
+    "category": "tubes",
+    "group": "Co-extruded tubes",
+    "dimensions": "50 × 160 mm",
+    "brochurePage": 28,
+    "image": "/sayruo/tubes/p28-4-ck50-160.jpeg",
+    "diagram": "/sayruo/tubes/p28-4-ck50-160-section.jpeg"
+  },
+  {
+    "id": "p28-5-ck70-120",
+    "code": "CK70-120",
+    "category": "tubes",
+    "group": "Co-extruded tubes",
+    "dimensions": "70 × 120 mm",
+    "brochurePage": 28,
+    "image": "/sayruo/tubes/p28-5-ck70-120.jpeg",
+    "diagram": "/sayruo/tubes/p28-5-ck70-120-section.png"
+  },
+  {
+    "id": "p29-1-ca30-150",
+    "code": "CA30-150",
+    "category": "tubes",
+    "group": "Aluminium-core tubes",
+    "dimensions": "30 × 150 mm",
+    "brochurePage": 29,
+    "image": "/sayruo/tubes/p29-1-ca30-150.jpeg",
+    "diagram": "/sayruo/tubes/p29-1-ca30-150-section.png"
+  },
+  {
+    "id": "p29-2-ca40-80",
+    "code": "CA40-80",
+    "category": "tubes",
+    "group": "Aluminium-core tubes",
+    "dimensions": "40 × 80 mm",
+    "brochurePage": 29,
+    "image": "/sayruo/tubes/p29-2-ca40-80.jpeg",
+    "diagram": "/sayruo/tubes/p29-2-ca40-80-section.png"
+  },
+  {
+    "id": "p29-3-ca50-100",
+    "code": "CA50-100",
+    "category": "tubes",
+    "group": "Aluminium-core tubes",
+    "dimensions": "50 × 100 mm",
+    "brochurePage": 29,
+    "image": "/sayruo/tubes/p29-3-ca50-100.jpeg",
+    "diagram": "/sayruo/tubes/p29-3-ca50-100-section.png"
+  },
+  {
+    "id": "p29-4-ca22-145",
+    "code": "CA22-145",
+    "category": "tubes",
+    "group": "Aluminium-core tubes",
+    "dimensions": "22 × 145 mm",
+    "brochurePage": 29,
+    "image": "/sayruo/tubes/p29-4-ca22-145.jpeg",
+    "diagram": "/sayruo/tubes/p29-4-ca22-145-section.png"
+  },
+  {
+    "id": "p34-1-b25-40",
+    "code": "B25-40",
+    "category": "accessories",
+    "group": "Accessory profiles",
+    "dimensions": null,
+    "brochurePage": 34,
+    "image": "/sayruo/accessories/p34-1-b25-40.jpeg",
+    "diagram": "/sayruo/accessories/p34-1-b25-40-section.png"
+  },
+  {
+    "id": "p34-2-cy50-50",
+    "code": "CY50-50",
+    "category": "accessories",
+    "group": "Accessory profiles",
+    "dimensions": null,
+    "brochurePage": 34,
+    "image": "/sayruo/accessories/p34-2-cy50-50.jpeg",
+    "diagram": "/sayruo/accessories/p34-2-cy50-50-section.png"
+  },
+  {
+    "id": "p34-3-k30-40",
+    "code": "K30-40",
+    "category": "accessories",
+    "group": "Accessory profiles",
+    "dimensions": null,
+    "brochurePage": 34,
+    "image": "/sayruo/accessories/p34-3-k30-40.jpeg",
+    "diagram": "/sayruo/accessories/p34-3-k30-40-section.png"
+  },
+  {
+    "id": "p34-4-y50-50",
+    "code": "Y50-50",
+    "category": "accessories",
+    "group": "Accessory profiles",
+    "dimensions": null,
+    "brochurePage": 34,
+    "image": "/sayruo/accessories/p34-4-y50-50.jpeg",
+    "diagram": null
+  },
+  {
+    "id": "p35-1-snd001",
+    "code": "SND001",
+    "category": "accessories",
+    "group": "Fixing hardware",
+    "dimensions": null,
+    "brochurePage": 35,
+    "image": "/sayruo/accessories/p35-1-snd001.jpeg",
+    "diagram": null
+  },
+  {
+    "id": "p35-2-snd002",
+    "code": "SND002",
+    "category": "accessories",
+    "group": "Fixing hardware",
+    "dimensions": null,
+    "brochurePage": 35,
+    "image": "/sayruo/accessories/p35-2-snd002.jpeg",
+    "diagram": null
+  },
+  {
+    "id": "p35-3-snd003",
+    "code": "SND003",
+    "category": "accessories",
+    "group": "Fixing hardware",
+    "dimensions": null,
+    "brochurePage": 35,
+    "image": "/sayruo/accessories/p35-3-snd003.jpeg",
+    "diagram": null
+  },
+  {
+    "id": "p35-4-snd004",
+    "code": "SND004",
+    "category": "accessories",
+    "group": "Fixing hardware",
+    "dimensions": null,
+    "brochurePage": 35,
+    "image": "/sayruo/accessories/p35-4-snd004.jpeg",
+    "diagram": null
+  },
+  {
+    "id": "p35-5-snd005",
+    "code": "SND005",
+    "category": "accessories",
+    "group": "Fixing hardware",
+    "dimensions": null,
+    "brochurePage": 35,
+    "image": "/sayruo/accessories/p35-5-snd005.jpeg",
+    "diagram": null
+  },
+  {
+    "id": "p35-6-snd006",
+    "code": "SND006",
+    "category": "accessories",
+    "group": "Fixing hardware",
+    "dimensions": null,
+    "brochurePage": 35,
+    "image": "/sayruo/accessories/p35-6-snd006.jpeg",
+    "diagram": null
+  }
+]

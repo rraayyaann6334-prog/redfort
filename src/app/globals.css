@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F4F0E7;
+  --color-ivory-muted: #EBE5D9;
+  --color-espresso: #211D17;
+  --color-espresso-light: #2E2820;
+  --color-walnut: #785237;
+  --color-sand: #BCA17B;
+  --color-olive: #465744;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  background-color: #F4F0E7;
+  color: #211D17;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #F4F0E7;
+  color: #211D17;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Selection styling */
+::selection {
+  background-color: #785237;
+  color: #F4F0E7;
+}
+
+/* Subtle horizontal scrollbar hide for galleries */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth architectural image scale */
+.arch-image-zoom {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .arch-image-zoom {
+  transform: scale(1.045);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
