@@ -52,7 +52,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-ivory text-espresso">
       <Navbar />
       <main className="flex-1 w-full">{children}</main>
-      <Footer />
+      {pathname !== "/" && <Footer />}
     </div>
   );
 }
