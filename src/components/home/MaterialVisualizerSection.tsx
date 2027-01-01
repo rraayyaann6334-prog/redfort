@@ -143,14 +143,36 @@ export function MaterialVisualizerSection() {
         : setDeckingId;
   const selected = activeList.find((f) => f.id === activeId) || activeList[0];
 
-  // Preload active category WebP finishes for flash-free switching
+  const sectionRef = useRef<HTMLElement>(null);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  // Defer preloading all 12 WebP finishes until the Material Studio is near viewport
+  // so it never competes with the cinematic hero sequence on initial load.
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setHasEnteredView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Preload active category WebP finishes only after section enters view
+  useEffect(() => {
+    if (!hasEnteredView) return;
     activeList.forEach((f) => {
       const img = new window.Image();
       img.decoding = "async";
       img.src = f.image;
     });
-  }, [activeList]);
+  }, [activeList, hasEnteredView]);
 
   const updateFromClientX = useCallback((clientX: number) => {
     const el = frameRef.current;
@@ -190,6 +212,7 @@ export function MaterialVisualizerSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="material-studio"
       aria-label="The Material Studio"
       className="relative z-20 w-full py-24 sm:py-32 lg:py-36 bg-[#F8EFE2] text-[#352219] border-t border-[#352219]/12 overflow-x-clip"

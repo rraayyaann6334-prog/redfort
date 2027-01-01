@@ -155,7 +155,8 @@ export function HeroSection() {
         const img = new window.Image();
         img.decoding = "async";
         img.src = FRAME_PATH(index);
-        img.onload = () => {
+
+        const markReady = () => {
           if (isDisposed) {
             resolve();
             return;
@@ -173,6 +174,15 @@ export function HeroSection() {
             renderFrame(desired);
           }
           resolve();
+        };
+
+        img.onload = () => {
+          // Decode off the main thread BEFORE exposing to canvas drawImage()
+          if (typeof img.decode === "function") {
+            img.decode().then(markReady).catch(markReady);
+          } else {
+            markReady();
+          }
         };
         img.onerror = () => resolve();
       });
@@ -197,7 +207,7 @@ export function HeroSection() {
         if (!seen.has(i)) queue.push(i);
       }
 
-      const concurrency = isMobile ? 8 : 12;
+      const concurrency = isMobile ? 6 : 10;
       let cursor = 0;
       const worker = async () => {
         while (!isDisposed && cursor < queue.length) {
@@ -242,10 +252,10 @@ export function HeroSection() {
       aria-label="REDFORT Beachfront Villa Cinematic Showcase"
       className="relative z-10 w-full m-0 p-0 h-[340vh] h-[340dvh] sm:h-[420vh] sm:h-[420dvh] lg:h-[500vh] lg:h-[500dvh] motion-reduce:h-screen motion-reduce:h-[100dvh] bg-espresso"
     >
-      <div className="sticky top-0 left-0 right-0 m-0 p-0 w-full h-screen h-[100dvh] min-h-screen min-h-[100dvh] overflow-hidden bg-espresso">
+      <div className="sticky top-0 left-0 right-0 m-0 p-0 w-full h-screen h-[100dvh] min-h-screen min-h-[100dvh] overflow-hidden bg-espresso will-change-transform">
         <canvas
           ref={canvasRef}
-          className="block w-full h-full object-cover object-center select-none pointer-events-none"
+          className="block w-full h-full object-cover object-center select-none pointer-events-none will-change-transform [transform:translateZ(0)]"
         />
         <img
           ref={finalImgRef}
