@@ -8,22 +8,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL_FRAMES = 180;
 const FRAME_PATH = (index: number) =>
-  `/frames/villa/frame_${String(index + 1).padStart(3, "0")}.webp`;
+  `/frames/villa-v4/frame_${String(index + 1).padStart(3, "0")}.webp`;
+const FINAL_1080P_SRC = "/frames/villa-v4/final-1080p.webp";
 
 /**
- * High-performance HTML5 Canvas WebP Image-Sequence Hero.
+ * Ultra-smooth HTML5 Canvas WebP Image-Sequence Hero with 1080p final reveal.
  *
- * Replaces random-access MP4 video seeking with progressive GPU-composited
- * frame rendering for instant, stutter-free forward and reverse scrubbing.
+ * Generated from the new master video `/videos/villa-mvp-new.mp4` (1920x1080, 24fps, 15s).
+ * Eliminates GOP seek stalls so forward and reverse scrubbing run at a consistent 60 FPS
+ * on desktop, iPhone Safari, Android Chrome, and Vercel CDN.
  *
- * - Dedicated 500svh document-flow track with sticky 100svh viewport
- * - Single GSAP ScrollTrigger feeding a self-stopping lerp rAF loop
+ * - Full-screen edge-to-edge `100dvh` with `100vh` fallback
+ * - Single GSAP ScrollTrigger feeding a self-stopping rAF lerp loop
  * - Zero React re-renders during scroll, 0% CPU when settled
- * - Progressive priority preloading (frame 0 -> keyframes -> fill in batches of 6)
+ * - Progressive priority preloading (frame 0 -> keyframes -> fill gaps)
+ * - Ultra-sharp 1920x1080 final frame seamlessly locked in at the end of scroll
  */
 export function HeroSection() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const finalImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -47,7 +51,7 @@ export function HeroSection() {
     let rafId: number | null = null;
     let st: ScrollTrigger | null = null;
 
-    // Cover-fit image draw matching CSS `object-cover object-center`
+    // Cover-fit draw matching CSS `object-cover object-center`
     const drawImageCover = (img: HTMLImageElement) => {
       const cw = canvas.width;
       const ch = canvas.height;
@@ -91,8 +95,9 @@ export function HeroSection() {
     const resizeCanvas = () => {
       const mobileNow = window.innerWidth < 768;
       const dpr = Math.min(window.devicePixelRatio || 1, mobileNow ? 1.5 : 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      const w = rect?.width || window.innerWidth;
+      const h = rect?.height || window.innerHeight;
       const nextW = Math.round(w * dpr);
       const nextH = Math.round(h * dpr);
       if (canvas.width !== nextW || canvas.height !== nextH) {
@@ -108,7 +113,7 @@ export function HeroSection() {
       if (isDisposed) return;
 
       const diff = targetProgress - currentProgress;
-      // Slightly snappier response on touch devices; smooth cinematic settling on desktop
+      // Snappy response on touch devices; smooth cinematic settling on desktop
       currentProgress += diff * (isMobile ? 0.22 : 0.16);
 
       if (Math.abs(diff) < 0.0005) {
@@ -123,6 +128,16 @@ export function HeroSection() {
         Math.min(TOTAL_FRAMES - 1, Math.round(currentProgress * (TOTAL_FRAMES - 1)))
       );
       renderFrame(desiredIndex);
+
+      // Seamlessly lock in the ultra-sharp 1080p final frame at the end of the sequence
+      const finalImg = finalImgRef.current;
+      if (finalImg) {
+        const showFinal =
+          currentProgress >= 0.992 &&
+          finalImg.complete &&
+          finalImg.naturalWidth > 0;
+        finalImg.style.opacity = showFinal ? "1" : "0";
+      }
     };
 
     const scheduleTick = () => {
@@ -148,7 +163,6 @@ export function HeroSection() {
           frames[index] = img;
           loaded[index] = true;
 
-          // If this is the first frame or closer to current desired frame, redraw immediately
           const desired = Math.round(currentProgress * (TOTAL_FRAMES - 1));
           if (
             index === 0 ||
@@ -165,11 +179,9 @@ export function HeroSection() {
     };
 
     const preloadSequence = async () => {
-      // 1. Prioritize frame 0 for immediate visual display
       await loadSingleFrame(0);
       if (isDisposed || prefersReduced) return;
 
-      // 2. Build priority order: every 6th keyframe first, then fill gaps
       const queue: number[] = [];
       const seen = new Set<number>([0]);
 
@@ -185,7 +197,6 @@ export function HeroSection() {
         if (!seen.has(i)) queue.push(i);
       }
 
-      // 3. Load progressively in controlled HTTP/2 concurrent batches
       const concurrency = isMobile ? 8 : 12;
       let cursor = 0;
       const worker = async () => {
@@ -229,12 +240,22 @@ export function HeroSection() {
       ref={trackRef}
       data-hero-track="true"
       aria-label="REDFORT Beachfront Villa Cinematic Showcase"
-      className="relative z-10 w-full h-[340svh] sm:h-[420svh] lg:h-[500svh] motion-reduce:h-[100svh] bg-espresso"
+      className="relative z-10 w-full m-0 p-0 h-[340vh] h-[340dvh] sm:h-[420vh] sm:h-[420dvh] lg:h-[500vh] lg:h-[500dvh] motion-reduce:h-screen motion-reduce:h-[100dvh] bg-espresso"
     >
-      <div className="sticky top-0 left-0 w-full h-[100svh] overflow-hidden bg-espresso">
+      <div className="sticky top-0 left-0 right-0 m-0 p-0 w-full h-screen h-[100dvh] min-h-screen min-h-[100dvh] overflow-hidden bg-espresso">
         <canvas
           ref={canvasRef}
-          className="block w-full h-full object-cover select-none pointer-events-none"
+          className="block w-full h-full object-cover object-center select-none pointer-events-none"
+        />
+        <img
+          ref={finalImgRef}
+          src={FINAL_1080P_SRC}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          loading="eager"
+          style={{ opacity: 0 }}
+          className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none transition-opacity duration-200 ease-out"
         />
       </div>
     </section>

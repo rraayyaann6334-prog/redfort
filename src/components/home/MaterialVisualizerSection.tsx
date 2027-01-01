@@ -49,38 +49,108 @@ const CLADDING_FINISHES: FinishOption[] = [
   { id: "12-charcoal", name: "Charcoal", image: "/visualizer/cladding/webp/12-charcoal.webp", swatch: "/visualizer/cladding/swatches/12-charcoal.webp" },
 ];
 
+const FENCING_ORIGINAL = "/visualizer/fencing/original.webp";
+const FENCING_FINISHES: FinishOption[] = [
+  // Light Wood
+  { id: "white-oak", name: "White Oak", image: "/visualizer/fencing/white-oak.webp", swatch: "/visualizer/fencing/swatch-white-oak.webp" },
+  { id: "sand-beige", name: "Sand Beige", image: "/visualizer/fencing/sand-beige.webp", swatch: "/visualizer/fencing/swatch-sand-beige.webp" },
+  { id: "golden-teak", name: "Golden Teak", image: "/visualizer/fencing/golden-teak.webp", swatch: "/visualizer/fencing/swatch-golden-teak.webp" },
+  // Warm Wood
+  { id: "honey-brown", name: "Honey Brown", image: "/visualizer/fencing/honey-brown.webp", swatch: "/visualizer/fencing/swatch-honey-brown.webp" },
+  { id: "copper-cedar", name: "Copper Cedar", image: "/visualizer/fencing/copper-cedar.webp", swatch: "/visualizer/fencing/swatch-copper-cedar.webp" },
+  { id: "redwood", name: "Redwood", image: "/visualizer/fencing/redwood.webp", swatch: "/visualizer/fencing/swatch-redwood.webp" },
+  // Dark Wood
+  { id: "rich-walnut", name: "Rich Walnut", image: "/visualizer/fencing/rich-walnut.webp", swatch: "/visualizer/fencing/swatch-rich-walnut.webp" },
+  { id: "dark-espresso", name: "Dark Espresso", image: "/visualizer/fencing/dark-espresso.webp", swatch: "/visualizer/fencing/swatch-dark-espresso.webp" },
+  { id: "ebony", name: "Ebony", image: "/visualizer/fencing/ebony.webp", swatch: "/visualizer/fencing/swatch-ebony.webp" },
+  // Grey Wood
+  { id: "silver-grey", name: "Silver Grey", image: "/visualizer/fencing/silver-grey.webp", swatch: "/visualizer/fencing/swatch-silver-grey.webp" },
+  { id: "weathered-ash", name: "Weathered Ash", image: "/visualizer/fencing/weathered-ash.webp", swatch: "/visualizer/fencing/swatch-weathered-ash.webp" },
+  { id: "charcoal", name: "Charcoal", image: "/visualizer/fencing/charcoal.webp", swatch: "/visualizer/fencing/swatch-charcoal.webp" },
+];
+
+const TUBES_ORIGINAL = "/visualizer/pvc%20tubes/natural-teak.webp";
+const TUBES_FINISHES: FinishOption[] = [
+  { id: "ivory-oak", name: "Ivory Oak", image: "/visualizer/pvc%20tubes/ivory-oak.webp", swatch: "/visualizer/pvc%20tubes/swatch-ivory-oak.webp" },
+  { id: "sand-beige", name: "Sand Beige", image: "/visualizer/pvc%20tubes/sand-beige.webp", swatch: "/visualizer/pvc%20tubes/swatch-sand-beige.webp" },
+  { id: "natural-teak", name: "Natural Teak", image: "/visualizer/pvc%20tubes/natural-teak.webp", swatch: "/visualizer/pvc%20tubes/swatch-natural-teak.webp" },
+  { id: "honey-brown", name: "Honey Brown", image: "/visualizer/pvc%20tubes/honey-brown.webp", swatch: "/visualizer/pvc%20tubes/swatch-honey-brown.webp" },
+  { id: "classic-teak", name: "Classic Teak", image: "/visualizer/pvc%20tubes/classic-teak.webp", swatch: "/visualizer/pvc%20tubes/swatch-classic-teak.webp" },
+  { id: "cedar-brown", name: "Cedar Brown", image: "/visualizer/pvc%20tubes/cedar-brown.webp", swatch: "/visualizer/pvc%20tubes/swatch-cedar-brown.webp" },
+  { id: "walnut", name: "Walnut", image: "/visualizer/pvc%20tubes/walnut.webp", swatch: "/visualizer/pvc%20tubes/swatch-walnut.webp" },
+  { id: "dark-espresso", name: "Dark Espresso", image: "/visualizer/pvc%20tubes/dark-espresso.webp", swatch: "/visualizer/pvc%20tubes/swatch-dark-espresso.webp" },
+  { id: "silver-grey", name: "Silver Grey", image: "/visualizer/pvc%20tubes/silver-grey.webp", swatch: "/visualizer/pvc%20tubes/swatch-silver-grey.webp" },
+  { id: "stone-grey", name: "Stone Grey", image: "/visualizer/pvc%20tubes/stone-grey.webp", swatch: "/visualizer/pvc%20tubes/swatch-stone-grey.webp" },
+  { id: "graphite", name: "Graphite", image: "/visualizer/pvc%20tubes/graphite.webp", swatch: "/visualizer/pvc%20tubes/swatch-graphite.webp" },
+  { id: "onyx-black", name: "Onyx Black", image: "/visualizer/pvc%20tubes/onyx-black.webp", swatch: "/visualizer/pvc%20tubes/swatch-onyx-black.webp" },
+];
+
 const TABS: { id: VisualizerCategory; label: string; ready: boolean }[] = [
   { id: "decking", label: "Decking", ready: true },
   { id: "cladding", label: "Wall Cladding", ready: true },
-  { id: "fencing", label: "Fencing", ready: false },
-  { id: "tubes", label: "WPC Tubes", ready: false },
+  { id: "fencing", label: "Fencing", ready: true },
+  { id: "tubes", label: "WPC Tubes", ready: true },
 ];
 
 export function MaterialVisualizerSection() {
   const [category, setCategory] = useState<VisualizerCategory>("decking");
   const [deckingId, setDeckingId] = useState<string>("07-rich-walnut");
   const [claddingId, setCladdingId] = useState<string>("08-dark-espresso");
+  const [fencingId, setFencingId] = useState<string>("rich-walnut");
+  const [tubesId, setTubesId] = useState<string>("walnut");
   const [sliderPos, setSliderPos] = useState<number>(52);
   const frameRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
 
   const isDecking = category === "decking";
   const isCladding = category === "cladding";
-  const activeList = isCladding ? CLADDING_FINISHES : DECKING_FINISHES;
-  const originalSrc = isCladding ? CLADDING_ORIGINAL : DECKING_ORIGINAL;
-  const activeId = isCladding ? claddingId : deckingId;
-  const setActiveId = isCladding ? setCladdingId : setDeckingId;
+  const isFencing = category === "fencing";
+  const isTubes = category === "tubes";
+  const categoryLabel = isCladding
+    ? "Wall Cladding"
+    : isFencing
+      ? "Fencing"
+      : isTubes
+        ? "WPC Tubes"
+        : "Decking";
+  const activeList = isCladding
+    ? CLADDING_FINISHES
+    : isFencing
+      ? FENCING_FINISHES
+      : isTubes
+        ? TUBES_FINISHES
+        : DECKING_FINISHES;
+  const originalSrc = isCladding
+    ? CLADDING_ORIGINAL
+    : isFencing
+      ? FENCING_ORIGINAL
+      : isTubes
+        ? TUBES_ORIGINAL
+        : DECKING_ORIGINAL;
+  const activeId = isCladding
+    ? claddingId
+    : isFencing
+      ? fencingId
+      : isTubes
+        ? tubesId
+        : deckingId;
+  const setActiveId = isCladding
+    ? setCladdingId
+    : isFencing
+      ? setFencingId
+      : isTubes
+        ? setTubesId
+        : setDeckingId;
   const selected = activeList.find((f) => f.id === activeId) || activeList[0];
 
   // Preload active category WebP finishes for flash-free switching
   useEffect(() => {
-    if (!isDecking && !isCladding) return;
     activeList.forEach((f) => {
       const img = new window.Image();
       img.decoding = "async";
       img.src = f.image;
     });
-  }, [activeList, isDecking, isCladding]);
+  }, [activeList]);
 
   const updateFromClientX = useCallback((clientX: number) => {
     const el = frameRef.current;
@@ -108,6 +178,10 @@ export function MaterialVisualizerSection() {
   const handleReset = () => {
     if (isCladding) {
       setCladdingId("08-dark-espresso");
+    } else if (isFencing) {
+      setFencingId("rich-walnut");
+    } else if (isTubes) {
+      setTubesId("walnut");
     } else {
       setDeckingId("07-rich-walnut");
     }
@@ -167,8 +241,8 @@ export function MaterialVisualizerSection() {
           </div>
         </div>
 
-        {/* Ready Categories: Decking & Wall Cladding */}
-        {isDecking || isCladding ? (
+        {/* Ready Categories: Decking, Wall Cladding, Fencing & WPC Tubes */}
+        {isDecking || isCladding || isFencing || isTubes ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-stretch">
             {/* Left ~70%: Photorealistic Before / After Comparison */}
             <div className="lg:col-span-8 flex flex-col">
@@ -182,7 +256,7 @@ export function MaterialVisualizerSection() {
               >
                 <img
                   src={originalSrc}
-                  alt={`Original ${isCladding ? "wall cladding" : "decking"} reference photograph`}
+                  alt={`Original ${categoryLabel.toLowerCase()} reference photograph`}
                   draggable={false}
                   className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
                 />
@@ -197,7 +271,7 @@ export function MaterialVisualizerSection() {
                   <img
                     key={selected.image}
                     src={selected.image}
-                    alt={`${isCladding ? "Wall cladding" : "Decking"} visualized in ${selected.name}`}
+                    alt={`${categoryLabel} visualized in ${selected.name}`}
                     draggable={false}
                     className="absolute inset-0 w-full h-full object-cover object-center"
                   />
@@ -243,8 +317,7 @@ export function MaterialVisualizerSection() {
             <div className="lg:col-span-4 flex flex-col justify-between gap-4 bg-[#EAD9C2]/35 border border-[#352219]/12 p-4 sm:p-5">
               <div>
                 <p className="text-[10px] tracking-[0.22em] uppercase text-[#79502D] mb-0.5">
-                  {isCladding ? "Wall Cladding" : "Decking"} Finishes · 12
-                  Illustrative Previews
+                  {categoryLabel} Finishes · 12 Illustrative Previews
                 </p>
                 <h3 className="font-serif text-2xl font-light text-[#352219]">
                   Select a Tone
@@ -252,7 +325,7 @@ export function MaterialVisualizerSection() {
 
                 <div
                   role="radiogroup"
-                  aria-label={`12 illustrative ${isCladding ? "cladding" : "decking"} finishes`}
+                  aria-label={`12 illustrative ${categoryLabel.toLowerCase()} finishes`}
                   className="mt-4 grid grid-cols-3 gap-x-2.5 gap-y-3"
                 >
                   {activeList.map((finish) => {
@@ -307,7 +380,7 @@ export function MaterialVisualizerSection() {
                 <div className="flex flex-col gap-2">
                   <Link
                     href={`/contact?material=${encodeURIComponent(
-                      `${isCladding ? "Wall Cladding" : "Decking"} - ${selected.name}`
+                      `${categoryLabel} - ${selected.name}`
                     )}`}
                     className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 bg-[#79502D] text-[#F8EFE2] text-[11px] tracking-[0.16em] uppercase hover:bg-[#352219] transition-colors"
                   >
@@ -328,23 +401,23 @@ export function MaterialVisualizerSection() {
             </div>
           </div>
         ) : (
-          /* Future Integration Placeholder for Fencing & WPC Tubes */
+          /* Future Integration Placeholder for WPC Tubes */
           <div className="p-12 sm:p-16 bg-[#EAD9C2]/30 border border-[#352219]/12 text-center">
             <p className="text-[11px] tracking-[0.22em] uppercase text-[#A77B48] mb-2">
               Coming Soon
             </p>
             <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#352219]">
-              {category === "fencing" ? "Fencing" : "WPC Tubes"} Visualizer
+              WPC Tubes Visualizer
             </h3>
             <p className="mt-3 text-sm text-[#352219]/70 max-w-md mx-auto">
               This interactive finish studio is prepared for future photography.
               In the meantime, explore all extracted SAYRUO profiles.
             </p>
             <Link
-              href={category === "fencing" ? "/sayruo/fencing" : "/sayruo/tubes"}
+              href="/sayruo/tubes"
               className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-[#79502D] text-[#F8EFE2] text-xs tracking-[0.18em] uppercase hover:bg-[#352219] transition-colors"
             >
-              <span>Browse {category === "fencing" ? "Fencing" : "WPC Tubes"}</span>
+              <span>Browse WPC Tubes</span>
               <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
             </Link>
           </div>
