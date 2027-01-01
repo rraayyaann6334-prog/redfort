@@ -84,15 +84,12 @@ export function HeroSection() {
         return;
       }
 
-      // Full-bleed background fill to avoid hard black bars
-      const bgW = iw * scaleCover;
-      const bgH = ih * scaleCover;
-      ctx.save();
-      ctx.filter = "blur(18px) brightness(0.75)";
-      ctx.drawImage(img, (cw - bgW) * 0.5, (ch - bgH) * 0.5, bgW, bgH);
-      ctx.restore();
+      // Single clean frame only — zero duplicate background logo.
+      // Solid espresso fill prevents black bars while keeping the full logo crisp.
+      ctx.fillStyle = "#211D17";
+      ctx.fillRect(0, 0, cw, ch);
 
-      const scaleContain = Math.min(cw / iw, ch / ih) * 0.96;
+      const scaleContain = Math.min(cw / iw, ch / ih);
       const scale = scaleCover + (scaleContain - scaleCover) * t;
       const dw = iw * scale;
       const dh = ih * scale;
@@ -284,29 +281,16 @@ export function HeroSection() {
           ref={canvasRef}
           className="block w-full h-full object-cover object-center select-none pointer-events-none will-change-transform [transform:translateZ(0)]"
         />
-        <div
-          ref={finalImgRef as unknown as React.RefObject<HTMLDivElement>}
+        <img
+          ref={finalImgRef as unknown as React.RefObject<HTMLImageElement>}
+          src={FINAL_1080P_SRC}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          loading="eager"
           style={{ opacity: 0 }}
-          className="absolute inset-0 w-full h-full select-none pointer-events-none transition-opacity duration-200 ease-out overflow-hidden"
-        >
-          {/* Matching blurred background extension on portrait mobile */}
-          <img
-            src={FINAL_1080P_SRC}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            loading="eager"
-            className="lg:hidden absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl brightness-75"
-          />
-          <img
-            src={FINAL_1080P_SRC}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            loading="eager"
-            className="relative z-10 w-full h-full object-contain px-2 lg:px-0 lg:object-cover object-center"
-          />
-        </div>
+          className="absolute inset-0 w-full h-full object-contain lg:object-cover object-center bg-espresso select-none pointer-events-none transition-opacity duration-200 ease-out"
+        />
       </div>
     </section>
   );
