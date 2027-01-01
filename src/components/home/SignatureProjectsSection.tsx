@@ -87,17 +87,17 @@ export function SignatureProjectsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-10 sm:gap-y-14 lg:gap-y-20">
-          {renderCard(SIGNATURE_CATEGORIES[0], "aspect-[16/10]", "lg:col-span-7")}
-          {renderCard(SIGNATURE_CATEGORIES[1], "aspect-[4/3] lg:aspect-[5/4]", "lg:col-span-5")}
+        <div className="flex overflow-x-auto snap-x snap-mandatory touch-pan-x no-scrollbar gap-4 pb-2 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-12 lg:gap-x-10 lg:gap-y-20">
+          {renderCard(SIGNATURE_CATEGORIES[0], "aspect-[4/3] lg:aspect-[16/10]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-7")}
+          {renderCard(SIGNATURE_CATEGORIES[1], "aspect-[4/3] lg:aspect-[5/4]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-5")}
 
-          {renderCard(SIGNATURE_CATEGORIES[2], "aspect-[4/5]", "lg:col-span-4")}
-          {renderCard(SIGNATURE_CATEGORIES[3], "aspect-[4/3] lg:mt-16", "lg:col-span-4")}
-          {renderCard(SIGNATURE_CATEGORIES[4], "aspect-[4/5]", "lg:col-span-4")}
+          {renderCard(SIGNATURE_CATEGORIES[2], "aspect-[4/3] lg:aspect-[4/5]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-4")}
+          {renderCard(SIGNATURE_CATEGORIES[3], "aspect-[4/3] lg:mt-16", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-4")}
+          {renderCard(SIGNATURE_CATEGORIES[4], "aspect-[4/3] lg:aspect-[4/5]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-4")}
 
-          {renderCard(SIGNATURE_CATEGORIES[5], "aspect-[16/10]", "lg:col-span-5")}
-          {renderCard(SIGNATURE_CATEGORIES[6], "aspect-[4/3]", "lg:col-span-3")}
-          {renderCard(SIGNATURE_CATEGORIES[7], "aspect-[16/10]", "lg:col-span-4")}
+          {renderCard(SIGNATURE_CATEGORIES[5], "aspect-[4/3] lg:aspect-[16/10]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-5")}
+          {renderCard(SIGNATURE_CATEGORIES[6], "aspect-[4/3]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-3")}
+          {renderCard(SIGNATURE_CATEGORIES[7], "aspect-[4/3] lg:aspect-[16/10]", "shrink-0 w-[82vw] sm:w-[60vw] snap-start lg:w-auto lg:col-span-4")}
         </div>
       </div>
     </section>

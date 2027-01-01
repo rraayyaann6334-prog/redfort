@@ -65,8 +65,8 @@ export function Navbar() {
             : "bg-ivory/[0.98] lg:bg-ivory/95 lg:backdrop-blur-md text-espresso border-b border-espresso/10"
         }`}
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] lg:h-20 flex items-center justify-between gap-4 sm:gap-6">
-          {/* Official REDFORT Logo */}
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] lg:h-20 flex items-center justify-center lg:justify-between gap-4 sm:gap-6">
+          {/* Official REDFORT Logo (centred on mobile, left-aligned on desktop) */}
           <Link
             href="/"
             aria-label="REDFORT Home"
@@ -79,7 +79,7 @@ export function Navbar() {
                 fill
                 priority
                 sizes="(max-width: 640px) 112px, 144px"
-                className={`object-contain object-left transition-[filter] duration-500 ${
+                className={`object-contain object-center lg:object-left transition-[filter] duration-500 ${
                   isTransparent
                     ? "drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
                     : ""
@@ -118,11 +118,11 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Mobile Hamburger Button (44px+ thumb target) */}
+          {/* Mobile Hamburger Button (pinned right, 44px+ thumb target) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full active:scale-95 transition-transform focus:outline-none focus-visible:ring-1 focus-visible:ring-sand ${
+            className={`lg:hidden absolute right-4 sm:right-8 inline-flex items-center justify-center w-11 h-11 rounded-full active:scale-95 transition-transform focus:outline-none focus-visible:ring-1 focus-visible:ring-sand ${
               isTransparent
                 ? "text-ivory drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
                 : "text-espresso"

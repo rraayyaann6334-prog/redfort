@@ -23,9 +23,9 @@ export function CorporateFooter() {
       className="relative z-20 w-full bg-[#352219] text-[#F8EFE2] pt-16 sm:pt-20 pb-10 border-t border-[#A77B48]/25 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-14 border-b border-[#A77B48]/20">
-          {/* Column 1 — Company */}
-          <div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 lg:gap-12 pb-12 lg:pb-14 border-b border-[#A77B48]/20">
+          {/* Column 1 — Company (centred on mobile) */}
+          <div className="col-span-2 lg:col-span-1 text-center lg:text-left flex flex-col items-center lg:items-start">
             <Link href="/" className="inline-block mb-5">
               <div className="relative h-10 w-32">
                 <Image

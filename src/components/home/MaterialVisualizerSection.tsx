@@ -349,7 +349,7 @@ export function MaterialVisualizerSection() {
                 <div
                   role="radiogroup"
                   aria-label={`12 illustrative ${categoryLabel.toLowerCase()} finishes`}
-                  className="mt-4 grid grid-cols-3 gap-x-2.5 gap-y-3"
+                  className="mt-4 grid grid-cols-4 lg:grid-cols-3 gap-x-2 lg:gap-x-2.5 gap-y-3"
                 >
                   {activeList.map((finish) => {
                     const isSelected = finish.id === activeId;
@@ -400,24 +400,24 @@ export function MaterialVisualizerSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="grid grid-cols-2 lg:flex lg:flex-col gap-2">
                   <Link
                     href={`/contact?material=${encodeURIComponent(
                       `${categoryLabel} - ${selected.name}`
                     )}`}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 bg-[#79502D] text-[#F8EFE2] text-[11px] tracking-[0.16em] uppercase hover:bg-[#352219] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-3 sm:py-2.5 bg-[#79502D] text-[#F8EFE2] text-[10px] lg:text-[11px] tracking-[0.14em] lg:tracking-[0.16em] uppercase hover:bg-[#352219] transition-colors"
                   >
-                    <span>Enquire About This Material</span>
+                    <span>Enquire</span>
                     <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </Link>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 border border-[#352219]/25 text-[#352219] text-[10px] tracking-[0.16em] uppercase hover:bg-[#F8EFE2] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-2.5 sm:py-2 border border-[#352219]/25 text-[#352219] text-[10px] tracking-[0.14em] lg:tracking-[0.16em] uppercase hover:bg-[#F8EFE2] transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" strokeWidth={1.5} />
-                    <span>Reset Comparison</span>
+                    <span>Reset</span>
                   </button>
                 </div>
               </div>
