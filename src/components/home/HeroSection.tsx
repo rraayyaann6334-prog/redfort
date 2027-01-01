@@ -51,7 +51,11 @@ export function HeroSection() {
     let rafId: number | null = null;
     let st: ScrollTrigger | null = null;
 
-    // Cover-fit draw matching CSS `object-cover object-center`
+    // Smooth responsive framing:
+    // - Desktop (landscape): pure cover-fit, completely unchanged.
+    // - Mobile (portrait): cover-fit during villa flythrough, smoothly easing to
+    //   contain-fit during the final REDFORT logo reveal so the full logo & text
+    //   are always visible with safe horizontal margins and zero black bars.
     const drawImageCover = (img: HTMLImageElement) => {
       const cw = canvas.width;
       const ch = canvas.height;
@@ -59,13 +63,40 @@ export function HeroSection() {
       const ih = img.naturalHeight;
       if (!cw || !ch || !iw || !ih) return;
 
-      const scale = Math.max(cw / iw, ch / ih);
+      const isPortrait = cw < ch;
+      const scaleCover = Math.max(cw / iw, ch / ih);
+
+      if (!isPortrait) {
+        const dw = iw * scaleCover;
+        const dh = ih * scaleCover;
+        ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+        return;
+      }
+
+      // Smooth ease from 0 (cover) at p<=0.70 to 1 (contain with 4% safe margin) at p>=0.88
+      const rawT = Math.max(0, Math.min(1, (currentProgress - 0.7) / 0.18));
+      const t = rawT * rawT * (3 - 2 * rawT);
+
+      if (t <= 0.001) {
+        const dw = iw * scaleCover;
+        const dh = ih * scaleCover;
+        ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+        return;
+      }
+
+      // Full-bleed background fill to avoid hard black bars
+      const bgW = iw * scaleCover;
+      const bgH = ih * scaleCover;
+      ctx.save();
+      ctx.filter = "blur(18px) brightness(0.75)";
+      ctx.drawImage(img, (cw - bgW) * 0.5, (ch - bgH) * 0.5, bgW, bgH);
+      ctx.restore();
+
+      const scaleContain = Math.min(cw / iw, ch / ih) * 0.96;
+      const scale = scaleCover + (scaleContain - scaleCover) * t;
       const dw = iw * scale;
       const dh = ih * scale;
-      const dx = (cw - dw) * 0.5;
-      const dy = (ch - dh) * 0.5;
-
-      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
     };
 
     const findNearestLoaded = (desired: number): number => {
@@ -132,11 +163,7 @@ export function HeroSection() {
       // Seamlessly lock in the ultra-sharp 1080p final frame at the end of the sequence
       const finalImg = finalImgRef.current;
       if (finalImg) {
-        const showFinal =
-          currentProgress >= 0.992 &&
-          finalImg.complete &&
-          finalImg.naturalWidth > 0;
-        finalImg.style.opacity = showFinal ? "1" : "0";
+        finalImg.style.opacity = currentProgress >= 0.992 ? "1" : "0";
       }
     };
 
@@ -257,16 +284,29 @@ export function HeroSection() {
           ref={canvasRef}
           className="block w-full h-full object-cover object-center select-none pointer-events-none will-change-transform [transform:translateZ(0)]"
         />
-        <img
-          ref={finalImgRef}
-          src={FINAL_1080P_SRC}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          loading="eager"
+        <div
+          ref={finalImgRef as unknown as React.RefObject<HTMLDivElement>}
           style={{ opacity: 0 }}
-          className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none transition-opacity duration-200 ease-out"
-        />
+          className="absolute inset-0 w-full h-full select-none pointer-events-none transition-opacity duration-200 ease-out overflow-hidden"
+        >
+          {/* Matching blurred background extension on portrait mobile */}
+          <img
+            src={FINAL_1080P_SRC}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            loading="eager"
+            className="lg:hidden absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl brightness-75"
+          />
+          <img
+            src={FINAL_1080P_SRC}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            loading="eager"
+            className="relative z-10 w-full h-full object-contain px-2 lg:px-0 lg:object-cover object-center"
+          />
+        </div>
       </div>
     </section>
   );
