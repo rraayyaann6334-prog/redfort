@@ -7,22 +7,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL_FRAMES = 180;
-const FRAME_PATH = (index: number) =>
-  `/frames/villa-v4/frame_${String(index + 1).padStart(3, "0")}.webp`;
-const FINAL_1080P_SRC = "/frames/villa-v4/final-1080p.webp";
+const DESKTOP_DIR = "/frames/villa-v4";
+const MOBILE_DIR = "/frames/villa-mobile";
 
 /**
- * Ultra-smooth HTML5 Canvas WebP Image-Sequence Hero with 1080p final reveal.
+ * Dual-Orientation HTML5 Canvas WebP Image-Sequence Hero.
  *
- * Generated from the new master video `/videos/villa-mvp-new.mp4` (1920x1080, 24fps, 15s).
- * Eliminates GOP seek stalls so forward and reverse scrubbing run at a consistent 60 FPS
- * on desktop, iPhone Safari, Android Chrome, and Vercel CDN.
- *
- * - Full-screen edge-to-edge `100dvh` with `100vh` fallback
- * - Single GSAP ScrollTrigger feeding a self-stopping rAF lerp loop
- * - Zero React re-renders during scroll, 0% CPU when settled
- * - Progressive priority preloading (frame 0 -> keyframes -> fill gaps)
- * - Ultra-sharp 1920x1080 final frame seamlessly locked in at the end of scroll
+ * - Landscape (desktop / laptop): `/frames/villa-v4/` (16:9, untouched)
+ * - Portrait (mobile):            `/frames/villa-mobile/` (dedicated 9:16 video)
+ * - Loads ONLY the sequence needed for the current device orientation
+ * - Single clean full-screen `object-cover` layer — zero duplicate logo or cropping
+ * - Async `img.decode()` eliminates synchronous main-thread decode jank
+ * - Single GSAP ScrollTrigger feeding a self-stopping rAF lerp loop (0% CPU when settled)
  */
 export function HeroSection() {
   const trackRef = useRef<HTMLElement>(null);
@@ -41,6 +37,18 @@ export function HeroSection() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const isPortraitDevice = window.innerWidth < window.innerHeight;
+    const isMobile = window.innerWidth < 768;
+    const baseDir = isPortraitDevice ? MOBILE_DIR : DESKTOP_DIR;
+    const framePath = (index: number) =>
+      `${baseDir}/frame_${String(index + 1).padStart(3, "0")}.webp`;
+    const finalSrc = `${baseDir}/final-1080p.webp`;
+
+    // Point the final 1080p overlay to the exact matching orientation asset
+    if (finalImgRef.current) {
+      finalImgRef.current.src = finalSrc;
+    }
+
     const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
     const loaded: boolean[] = new Array(TOTAL_FRAMES).fill(false);
 
@@ -51,11 +59,7 @@ export function HeroSection() {
     let rafId: number | null = null;
     let st: ScrollTrigger | null = null;
 
-    // Smooth responsive framing:
-    // - Desktop (landscape): pure cover-fit, completely unchanged.
-    // - Mobile (portrait): cover-fit during villa flythrough, smoothly easing to
-    //   contain-fit during the final REDFORT logo reveal so the full logo & text
-    //   are always visible with safe horizontal margins and zero black bars.
+    // Pure single-layer cover-fit draw for both native 16:9 desktop and 9:16 mobile
     const drawImageCover = (img: HTMLImageElement) => {
       const cw = canvas.width;
       const ch = canvas.height;
@@ -63,34 +67,7 @@ export function HeroSection() {
       const ih = img.naturalHeight;
       if (!cw || !ch || !iw || !ih) return;
 
-      const isPortrait = cw < ch;
-      const scaleCover = Math.max(cw / iw, ch / ih);
-
-      if (!isPortrait) {
-        const dw = iw * scaleCover;
-        const dh = ih * scaleCover;
-        ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
-        return;
-      }
-
-      // Smooth ease from 0 (cover) at p<=0.70 to 1 (contain with 4% safe margin) at p>=0.88
-      const rawT = Math.max(0, Math.min(1, (currentProgress - 0.7) / 0.18));
-      const t = rawT * rawT * (3 - 2 * rawT);
-
-      if (t <= 0.001) {
-        const dw = iw * scaleCover;
-        const dh = ih * scaleCover;
-        ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
-        return;
-      }
-
-      // Single clean frame only — zero duplicate background logo.
-      // Solid espresso fill prevents black bars while keeping the full logo crisp.
-      ctx.fillStyle = "#211D17";
-      ctx.fillRect(0, 0, cw, ch);
-
-      const scaleContain = Math.min(cw / iw, ch / ih);
-      const scale = scaleCover + (scaleContain - scaleCover) * t;
+      const scale = Math.max(cw / iw, ch / ih);
       const dw = iw * scale;
       const dh = ih * scale;
       ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
@@ -113,13 +90,11 @@ export function HeroSection() {
       const resolved = findNearestLoaded(index);
       if (resolved === -1) return;
       const img = frames[resolved];
-      if (!img) return;
-      if (resolved === lastDrawnIndex) return;
+      if (!img || resolved === lastDrawnIndex) return;
       drawImageCover(img);
       lastDrawnIndex = resolved;
     };
 
-    const isMobile = window.innerWidth < 768;
     const resizeCanvas = () => {
       const mobileNow = window.innerWidth < 768;
       const dpr = Math.min(window.devicePixelRatio || 1, mobileNow ? 1.5 : 2);
@@ -141,7 +116,6 @@ export function HeroSection() {
       if (isDisposed) return;
 
       const diff = targetProgress - currentProgress;
-      // Snappy response on touch devices; smooth cinematic settling on desktop
       currentProgress += diff * (isMobile ? 0.22 : 0.16);
 
       if (Math.abs(diff) < 0.0005) {
@@ -157,7 +131,6 @@ export function HeroSection() {
       );
       renderFrame(desiredIndex);
 
-      // Seamlessly lock in the ultra-sharp 1080p final frame at the end of the sequence
       const finalImg = finalImgRef.current;
       if (finalImg) {
         finalImg.style.opacity = currentProgress >= 0.992 ? "1" : "0";
@@ -178,7 +151,7 @@ export function HeroSection() {
         }
         const img = new window.Image();
         img.decoding = "async";
-        img.src = FRAME_PATH(index);
+        img.src = framePath(index);
 
         const markReady = () => {
           if (isDisposed) {
@@ -201,7 +174,6 @@ export function HeroSection() {
         };
 
         img.onload = () => {
-          // Decode off the main thread BEFORE exposing to canvas drawImage()
           if (typeof img.decode === "function") {
             img.decode().then(markReady).catch(markReady);
           } else {
@@ -282,14 +254,13 @@ export function HeroSection() {
           className="block w-full h-full object-cover object-center select-none pointer-events-none will-change-transform [transform:translateZ(0)]"
         />
         <img
-          ref={finalImgRef as unknown as React.RefObject<HTMLImageElement>}
-          src={FINAL_1080P_SRC}
+          ref={finalImgRef}
           alt=""
           aria-hidden="true"
           decoding="async"
           loading="eager"
           style={{ opacity: 0 }}
-          className="absolute inset-0 w-full h-full object-contain lg:object-cover object-center bg-espresso select-none pointer-events-none transition-opacity duration-200 ease-out"
+          className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none transition-opacity duration-200 ease-out"
         />
       </div>
     </section>
