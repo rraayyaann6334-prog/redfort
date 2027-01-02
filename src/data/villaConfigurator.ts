@@ -45,7 +45,6 @@ export const VILLA_CATEGORIES: VillaCategory[] = [
       { id: "heritage-thatch", name: "Heritage Thatch Door", image: "/villa-configurator/entrance/heritage-thatch.webp", thumb: "/villa-configurator/entrance/thumb-heritage-thatch.webp" },
       { id: "warm-lantern", name: "Warm Lantern Entrance", image: "/villa-configurator/entrance/warm-lantern.webp", thumb: "/villa-configurator/entrance/thumb-warm-lantern.webp" },
       { id: "symmetrical-resort", name: "Symmetrical Resort Door", image: "/villa-configurator/entrance/symmetrical-resort.webp", thumb: "/villa-configurator/entrance/thumb-symmetrical-resort.webp" },
-      { id: "dark-walnut", name: "Dark Walnut Door", image: "/villa-configurator/entrance/dark-walnut.webp", thumb: "/villa-configurator/entrance/thumb-dark-walnut.webp" },
       { id: "luxury-arch", name: "Luxury Carved Entrance", image: "/villa-configurator/entrance/luxury-arch.webp", thumb: "/villa-configurator/entrance/thumb-luxury-arch.webp" },
       { id: "rustic-garden", name: "Rustic Garden Door", image: "/villa-configurator/entrance/rustic-garden.webp", thumb: "/villa-configurator/entrance/thumb-rustic-garden.webp" },
     ],

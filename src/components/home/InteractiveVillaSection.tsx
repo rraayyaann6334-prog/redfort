@@ -83,11 +83,24 @@ export function InteractiveVillaSection() {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as ConfigMap;
+        // Sanitize removed/invalid variant IDs back to "original"
+        if (parsed.entrance === "dark-walnut") {
+          parsed.entrance = "original";
+        }
         setConfig({ ...DEFAULT_CONFIG, ...parsed });
       }
       const rawSaved = window.localStorage.getItem(SAVED_DESIGNS_KEY);
       if (rawSaved) {
-        setSavedDesigns(JSON.parse(rawSaved) as SavedDesign[]);
+        const parsedSaved = JSON.parse(rawSaved) as SavedDesign[];
+        setSavedDesigns(
+          parsedSaved.map((d) => ({
+            ...d,
+            config: {
+              ...d.config,
+              entrance: d.config.entrance === "dark-walnut" ? "original" : d.config.entrance,
+            },
+          }))
+        );
       }
     } catch {
       // Ignore storage errors
@@ -289,6 +302,16 @@ export function InteractiveVillaSection() {
   const handleSelectHotspot = (id: string) => {
     if (activeId || isAnimatingRef.current) return;
     setDraftVariantId(config[id] ?? "original");
+    setActiveId(id);
+  };
+
+  const handleSelectFromSummary = (id: string) => {
+    const el = document.getElementById("interactive-villa");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setDraftVariantId(config[id] ?? "original");
+    if (activeId === id) return;
+    tlRef.current?.kill();
+    isAnimatingRef.current = false;
     setActiveId(id);
   };
 
@@ -639,11 +662,11 @@ export function InteractiveVillaSection() {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => handleSelectHotspot(cat.id)}
-                  className={`text-left group p-1.5 border transition-colors ${
+                  onClick={() => handleSelectFromSummary(cat.id)}
+                  className={`text-left group p-1.5 border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A77B48] ${
                     isCustom
-                      ? "bg-[#F8EFE2] border-[#A77B48]/70"
-                      : "bg-transparent border-[#352219]/10 hover:border-[#A77B48]/50"
+                      ? "bg-[#F8EFE2] border-[#A77B48]/70 hover:border-[#A77B48]"
+                      : "bg-transparent border-[#352219]/10 hover:border-[#A77B48]"
                   }`}
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-[#211D17]">
