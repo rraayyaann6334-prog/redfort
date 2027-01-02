@@ -59,10 +59,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isTransparent
-            ? "bg-transparent text-ivory"
-            : "bg-ivory/[0.98] lg:bg-ivory/95 lg:backdrop-blur-md text-espresso border-b border-espresso/10"
+            ? "opacity-0 pointer-events-none -translate-y-2 bg-transparent text-ivory"
+            : "opacity-100 pointer-events-auto translate-y-0 bg-ivory/[0.98] lg:bg-ivory/95 lg:backdrop-blur-md text-espresso border-b border-espresso/10"
         }`}
       >
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] lg:h-20 flex items-center justify-center lg:justify-between gap-4 sm:gap-6">
