@@ -14,13 +14,15 @@ interface VillaHotspot {
   y: number;
 }
 
+const VILLA_MAIN_SRC = "/villa-experience-v2/villa-main.webp";
+
 const VILLA_HOTSPOTS: VillaHotspot[] = [
   {
     id: "entrance",
     title: "Traditional Wooden Entrance",
     description:
       "Handcrafted carved double doors framed in natural timber poles, palm-leaf thatch, and warm lantern lighting.",
-    image: "/villa-experience/entrance.webp",
+    image: "/villa-experience-v2/entrance.webp",
     x: 50,
     y: 42,
   },
@@ -29,7 +31,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Pergola & Thatching",
     description:
       "Covered seating pavilion on the left side of the villa crafted with layered palm-leaf roofing and traditional timber rafters.",
-    image: "/villa-experience/pergola.webp",
+    image: "/villa-experience-v2/pergola.webp",
     x: 28,
     y: 46,
   },
@@ -38,7 +40,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Pool Decking",
     description:
       "Precision-aligned coastal hardwood decking surrounding the swimming pool terrace on the right.",
-    image: "/villa-experience/pool-decking.webp",
+    image: "/villa-experience-v2/pool-decking.webp",
     x: 62,
     y: 54,
   },
@@ -47,7 +49,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Beach Decking",
     description:
       "Central elevated timber platform and boardwalk extending directly towards the sea.",
-    image: "/villa-experience/beach-decking.webp",
+    image: "/villa-experience-v2/beach-decking.webp",
     x: 50,
     y: 80,
   },
@@ -56,7 +58,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Barasti Fencing",
     description:
       "Traditional woven palm-stem fencing along the front of the property with warm architectural lighting.",
-    image: "/villa-experience/barasti-fencing.webp",
+    image: "/villa-experience-v2/barasti-fencing.webp",
     x: 36,
     y: 66,
   },
@@ -65,7 +67,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Cabana Swing",
     description:
       "Suspended wooden swing underneath the thatched canopy on the far right, nestled inside the villa fencing.",
-    image: "/villa-experience/cabana-swing.webp",
+    image: "/villa-experience-v2/cabana-swing.webp",
     x: 82,
     y: 48,
   },
@@ -219,7 +221,7 @@ export function InteractiveVillaSection() {
             className="absolute inset-0 w-full h-full will-change-transform"
           >
             <img
-              src="/villa-experience/villa-main.webp"
+              src={VILLA_MAIN_SRC}
               alt="Beachfront villa architectural concept visualization"
               className="w-full h-full object-cover object-center select-none pointer-events-none"
             />
@@ -259,7 +261,7 @@ export function InteractiveVillaSection() {
           >
             <img
               ref={closeupImgRef}
-              src={active?.image ?? "/villa-experience/villa-main.webp"}
+              src={active?.image ?? VILLA_MAIN_SRC}
               alt={active?.title ?? ""}
               className="w-full h-full object-cover object-center will-change-transform select-none pointer-events-none"
             />
