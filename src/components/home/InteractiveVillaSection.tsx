@@ -4,14 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowLeft, Plus } from "lucide-react";
 
+interface CameraProfile {
+  scale: number;
+  rotateX: number;
+  rotateY: number;
+  entryScale: number;
+  entryX: number;
+  entryY: number;
+}
+
 interface VillaHotspot {
   id: string;
   title: string;
   description: string;
   image: string;
-  /** Percentage coordinates over the 1672×941 main villa photograph */
   x: number;
   y: number;
+  camera: CameraProfile;
 }
 
 const VILLA_MAIN_SRC = "/villa-experience-v2/villa-main.webp";
@@ -25,6 +34,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     image: "/villa-experience-v2/entrance.webp",
     x: 50,
     y: 42,
+    camera: { scale: 2.8, rotateX: 3.5, rotateY: 0, entryScale: 1.22, entryX: 0, entryY: 3 },
   },
   {
     id: "pergola",
@@ -34,6 +44,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     image: "/villa-experience-v2/pergola.webp",
     x: 28,
     y: 46,
+    camera: { scale: 2.75, rotateX: 3, rotateY: -3.5, entryScale: 1.24, entryX: -4, entryY: 2 },
   },
   {
     id: "pool-decking",
@@ -43,6 +54,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     image: "/villa-experience-v2/pool-decking.webp",
     x: 62,
     y: 54,
+    camera: { scale: 2.8, rotateX: 4, rotateY: 3, entryScale: 1.22, entryX: 4, entryY: 2 },
   },
   {
     id: "beach-decking",
@@ -52,6 +64,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     image: "/villa-experience-v2/beach-decking.webp",
     x: 50,
     y: 80,
+    camera: { scale: 2.65, rotateX: 4.5, rotateY: 0, entryScale: 1.2, entryX: 0, entryY: 4 },
   },
   {
     id: "barasti-fencing",
@@ -61,6 +74,7 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     image: "/villa-experience-v2/barasti-fencing.webp",
     x: 36,
     y: 66,
+    camera: { scale: 2.7, rotateX: 2.5, rotateY: -2.5, entryScale: 1.22, entryX: -3, entryY: 3 },
   },
   {
     id: "cabana-swing",
@@ -70,19 +84,19 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     image: "/villa-experience-v2/cabana-swing.webp",
     x: 82,
     y: 48,
+    camera: { scale: 2.9, rotateX: 3, rotateY: 4, entryScale: 1.26, entryX: 5, entryY: 2 },
   },
 ];
 
 /**
- * SECTION 3 — Interactive Villa Experience
+ * SECTION 3 — Immersive Virtual Villa Tour
  *
- * Coordinated GSAP timeline (~2.4s) creating a continuous 2.5D camera-travel
- * transition from the aerial concept villa into each close-up feature and
- * smoothly reversing on return.
+ * Customized 3D-perspective GSAP drone camera journey (~3.2s) for each of the
+ * six architectural hotspots, smoothly reversing back to the aerial villa view.
  */
 export function InteractiveVillaSection() {
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const isAnimatingRef = useRef(false);
   const active = VILLA_HOTSPOTS.find((h) => h.id === activeId) ?? null;
 
   const villaRef = useRef<HTMLDivElement>(null);
@@ -93,7 +107,6 @@ export function InteractiveVillaSection() {
   const backBtnRef = useRef<HTMLButtonElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
-  // Preload all close-up WebP images early for zero-stall camera travel
   useEffect(() => {
     VILLA_HOTSPOTS.forEach((h) => {
       const img = new window.Image();
@@ -102,7 +115,6 @@ export function InteractiveVillaSection() {
     });
   }, []);
 
-  // Run coordinated GSAP camera-travel timeline when a hotspot is selected
   useEffect(() => {
     if (!active) return;
 
@@ -121,18 +133,32 @@ export function InteractiveVillaSection() {
     ).matches;
 
     tlRef.current?.kill();
-    setIsAnimating(true);
+    isAnimatingRef.current = true;
 
-    // Anchor camera zoom/pan directly at the selected hotspot
-    gsap.set(villa, { transformOrigin: `${active.x}% ${active.y}%` });
+    const { scale, rotateX, rotateY, entryScale, entryX, entryY } = active.camera;
+
+    gsap.set(villa, {
+      transformOrigin: `${active.x}% ${active.y}%`,
+      rotateX: 0,
+      rotateY: 0,
+      scale: 1,
+    });
     gsap.set(closeupWrap, { autoAlpha: 0 });
-    gsap.set(closeupImg, { scale: prefersReduced ? 1 : 1.16 });
+    gsap.set(closeupImg, {
+      scale: prefersReduced ? 1 : entryScale,
+      xPercent: prefersReduced ? 0 : entryX,
+      yPercent: prefersReduced ? 0 : entryY,
+      rotateX: prefersReduced ? 0 : rotateX * 0.45,
+      rotateY: prefersReduced ? 0 : rotateY * 0.45,
+    });
     gsap.set([info, backBtn], { autoAlpha: 0, y: prefersReduced ? 0 : 14 });
 
     const tl = gsap.timeline({
-      onComplete: () => setIsAnimating(false),
+      onComplete: () => {
+        isAnimatingRef.current = false;
+      },
       onReverseComplete: () => {
-        setIsAnimating(false);
+        isAnimatingRef.current = false;
         setActiveId(null);
       },
     });
@@ -140,32 +166,46 @@ export function InteractiveVillaSection() {
     if (prefersReduced) {
       tl.to(hotspots, { autoAlpha: 0, duration: 0.15 })
         .to(closeupWrap, { autoAlpha: 1, duration: 0.2 }, 0)
-        .to([info, backBtn], { autoAlpha: 1, duration: 0.2 }, 0.1);
+        .to([backBtn, info], { autoAlpha: 1, duration: 0.2 }, 0.1);
     } else {
-      // 1. Fade out remaining hotspots
-      tl.to(hotspots, { autoAlpha: 0, duration: 0.35, ease: "power2.out" }, 0)
-        // 2. Camera push & pan toward selected architectural element
+      // 1. Fade out remaining hotspots smoothly
+      tl.to(hotspots, { autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 0)
+        // 2. Drone forward travel, descent & subtle 3D bank toward feature
         .to(
           villa,
-          { scale: 2.55, duration: 1.8, ease: "power2.inOut" },
-          0.05
+          {
+            scale,
+            rotateX,
+            rotateY,
+            duration: 2.35,
+            ease: "power2.inOut",
+          },
+          0.08
         )
-        // 3. Seamless overlapping dissolve into close-up with gentle settle
+        // 3. Overlapping continuous dissolve & camera landing on close-up
         .to(
           closeupWrap,
-          { autoAlpha: 1, duration: 1.1, ease: "power2.inOut" },
-          0.85
+          { autoAlpha: 1, duration: 1.35, ease: "power2.inOut" },
+          1.15
         )
         .to(
           closeupImg,
-          { scale: 1, duration: 1.35, ease: "power2.out" },
-          0.85
+          {
+            scale: 1,
+            xPercent: 0,
+            yPercent: 0,
+            rotateX: 0,
+            rotateY: 0,
+            duration: 1.75,
+            ease: "power3.out",
+          },
+          1.15
         )
-        // 4. Reveal feature copy & back button only after camera settles
+        // 4. Reveal minimal title, description & back button after landing
         .to(
           [backBtn, info],
-          { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out", stagger: 0.08 },
-          1.95
+          { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.08 },
+          2.65
         );
     }
 
@@ -175,10 +215,15 @@ export function InteractiveVillaSection() {
     };
   }, [active]);
 
+  const handleSelectHotspot = (id: string) => {
+    if (activeId || isAnimatingRef.current) return;
+    setActiveId(id);
+  };
+
   const handleReturn = () => {
-    if (isAnimating && !tlRef.current) return;
-    setIsAnimating(true);
-    tlRef.current?.reverse();
+    if (!tlRef.current) return;
+    isAnimatingRef.current = true;
+    tlRef.current.reverse();
   };
 
   useEffect(() => {
@@ -197,7 +242,6 @@ export function InteractiveVillaSection() {
       className="relative z-20 w-full py-14 sm:py-20 lg:py-24 bg-[#F8EFE2] text-[#352219] border-t border-[#352219]/12 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        {/* Minimal Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <p className="text-[10px] tracking-[0.24em] uppercase text-[#79502D] font-medium mb-1.5">
@@ -208,17 +252,20 @@ export function InteractiveVillaSection() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#352219]/65 max-w-sm">
-            Select any marker to glide in and explore individual craftsmanship
-            details.
+            Select any marker for a cinematic drone approach into each
+            architectural detail.
           </p>
         </div>
 
-        {/* Interactive Stage — locked to exact 1672×941 image aspect ratio across all viewports */}
-        <div className="relative w-full aspect-[1672/941] overflow-hidden bg-[#211D17] border border-[#352219]/15">
-          {/* Main Villa Layer (GSAP 2.5D camera push/pan) */}
+        {/* 3D Perspective Stage locked to exact 1672×941 image ratio */}
+        <div
+          className="relative w-full aspect-[1672/941] overflow-hidden bg-[#211D17] border border-[#352219]/15"
+          style={{ perspective: "1400px" }}
+        >
+          {/* Main Villa Layer */}
           <div
             ref={villaRef}
-            className="absolute inset-0 w-full h-full will-change-transform"
+            className="absolute inset-0 w-full h-full will-change-transform [transform-style:preserve-3d]"
           >
             <img
               src={VILLA_MAIN_SRC}
@@ -234,30 +281,30 @@ export function InteractiveVillaSection() {
                 key={spot.id}
                 type="button"
                 disabled={Boolean(active)}
-                onClick={() => setActiveId(spot.id)}
+                onClick={() => handleSelectHotspot(spot.id)}
                 aria-label={`Explore ${spot.title}`}
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                className="group absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EFE2]"
+                className="group absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EFE2]"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-[#F8EFE2]/45 animate-ping motion-reduce:hidden"
+                  className="absolute inset-1 rounded-full bg-[#F8EFE2]/45 animate-ping motion-reduce:hidden"
                 />
                 <span className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#211D17]/80 border border-[#F8EFE2]/90 text-[#F8EFE2] flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#79502D]">
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </span>
-                <span className="hidden md:block pointer-events-none absolute top-full mt-2 px-2.5 py-1 bg-[#211D17]/85 text-[#F8EFE2] text-[10px] tracking-[0.12em] uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="hidden md:block pointer-events-none absolute top-full mt-1.5 px-2.5 py-1 bg-[#211D17]/85 text-[#F8EFE2] text-[10px] tracking-[0.12em] uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
                   {spot.title}
                 </span>
               </button>
             ))}
           </div>
 
-          {/* Close-Up Camera Destination Layer */}
+          {/* Close-Up Destination Layer */}
           <div
             ref={closeupWrapRef}
             style={{ opacity: 0, visibility: "hidden" }}
-            className="absolute inset-0 z-20 overflow-hidden"
+            className="absolute inset-0 z-20 overflow-hidden [transform-style:preserve-3d]"
           >
             <img
               ref={closeupImgRef}
