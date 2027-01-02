@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL_FRAMES = 180;
-const BASE_DIR = "/frames/brand-hero";
+const BASE_DIR = "/frames/brand-hero-v2";
 const FRAME_PATH = (index: number) =>
   `${BASE_DIR}/frame_${String(index + 1).padStart(3, "0")}.webp`;
 const FINAL_SRC = `${BASE_DIR}/final.webp`;
