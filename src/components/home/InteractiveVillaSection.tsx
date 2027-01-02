@@ -13,6 +13,12 @@ interface CameraProfile {
   entryY: number;
 }
 
+interface VillaVariant {
+  id: string;
+  name: string;
+  image: string;
+}
+
 interface VillaHotspot {
   id: string;
   title: string;
@@ -21,9 +27,11 @@ interface VillaHotspot {
   x: number;
   y: number;
   camera: CameraProfile;
+  /** Prepared for future selectable material/design finishes inside close-up view. */
+  variants?: VillaVariant[];
 }
 
-const VILLA_MAIN_SRC = "/villa-experience-v2/villa-main.webp";
+const VILLA_MAIN_SRC = "/villa-experience-v3/villa-main.webp";
 
 const VILLA_HOTSPOTS: VillaHotspot[] = [
   {
@@ -31,9 +39,9 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Traditional Wooden Entrance",
     description:
       "Handcrafted carved double doors framed in natural timber poles, palm-leaf thatch, and warm lantern lighting.",
-    image: "/villa-experience-v2/entrance.webp",
+    image: "/villa-experience-v3/entrance.webp",
     x: 50,
-    y: 42,
+    y: 44,
     camera: { scale: 2.8, rotateX: 3.5, rotateY: 0, entryScale: 1.22, entryX: 0, entryY: 3 },
   },
   {
@@ -41,27 +49,27 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     title: "Pergola & Thatching",
     description:
       "Covered seating pavilion on the left side of the villa crafted with layered palm-leaf roofing and traditional timber rafters.",
-    image: "/villa-experience-v2/pergola.webp",
+    image: "/villa-experience-v3/pergola.webp",
     x: 28,
-    y: 46,
+    y: 48,
     camera: { scale: 2.75, rotateX: 3, rotateY: -3.5, entryScale: 1.24, entryX: -4, entryY: 2 },
   },
   {
     id: "pool-decking",
-    title: "Pool Decking",
+    title: "Swimming Pool Decking",
     description:
-      "Precision-aligned coastal hardwood decking surrounding the swimming pool terrace on the right.",
-    image: "/villa-experience-v2/pool-decking.webp",
+      "Precision-aligned coastal hardwood decking surrounding the swimming pool terrace.",
+    image: "/villa-experience-v3/pool-decking.webp",
     x: 62,
-    y: 54,
+    y: 55,
     camera: { scale: 2.8, rotateX: 4, rotateY: 3, entryScale: 1.22, entryX: 4, entryY: 2 },
   },
   {
     id: "beach-decking",
-    title: "Beach Decking",
+    title: "Seaway Boardwalk Decking",
     description:
-      "Central elevated timber platform and boardwalk extending directly towards the sea.",
-    image: "/villa-experience-v2/beach-decking.webp",
+      "Central elevated timber boardwalk and platform extending directly towards the sea.",
+    image: "/villa-experience-v3/beach-decking.webp",
     x: 50,
     y: 80,
     camera: { scale: 2.65, rotateX: 4.5, rotateY: 0, entryScale: 1.2, entryX: 0, entryY: 4 },
@@ -70,8 +78,8 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     id: "barasti-fencing",
     title: "Barasti Fencing",
     description:
-      "Traditional woven palm-stem fencing along the front of the property with warm architectural lighting.",
-    image: "/villa-experience-v2/barasti-fencing.webp",
+      "Traditional woven palm-stem fencing along the front of the property with glowing architectural lanterns.",
+    image: "/villa-experience-v3/barasti-fencing.webp",
     x: 36,
     y: 66,
     camera: { scale: 2.7, rotateX: 2.5, rotateY: -2.5, entryScale: 1.22, entryX: -3, entryY: 3 },
@@ -80,9 +88,9 @@ const VILLA_HOTSPOTS: VillaHotspot[] = [
     id: "cabana-swing",
     title: "Cabana Swing",
     description:
-      "Suspended wooden swing underneath the thatched canopy on the far right, nestled inside the villa fencing.",
-    image: "/villa-experience-v2/cabana-swing.webp",
-    x: 82,
+      "Suspended wooden swing underneath the thatched canopy nestled beside the villa pool.",
+    image: "/villa-experience-v3/cabana-swing.webp",
+    x: 78,
     y: 48,
     camera: { scale: 2.9, rotateX: 3, rotateY: 4, entryScale: 1.26, entryX: 5, entryY: 2 },
   },
