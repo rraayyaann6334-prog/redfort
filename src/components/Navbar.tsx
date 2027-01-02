@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { RedfortWordmark } from "./RedfortWordmark";
 
 const PHASE1_NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -66,26 +66,16 @@ export function Navbar() {
         }`}
       >
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] lg:h-20 flex items-center justify-center lg:justify-between gap-4 sm:gap-6">
-          {/* Official REDFORT Logo (centred on mobile, left-aligned on desktop) */}
+          {/* Official REDFORT Wordmark (centred on mobile, left-aligned on desktop) */}
           <Link
             href="/"
             aria-label="REDFORT Home"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-sand"
           >
-            <div className="relative h-9 w-28 sm:h-10 sm:w-32 lg:h-11 lg:w-36">
-              <Image
-                src="/brand/redfort-logo.png"
-                alt="REDFORT Wood Works LLC OPC"
-                fill
-                priority
-                sizes="(max-width: 640px) 112px, 144px"
-                className={`object-contain object-center lg:object-left transition-[filter] duration-500 ${
-                  isTransparent
-                    ? "drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
-                    : ""
-                }`}
-              />
-            </div>
+            <RedfortWordmark
+              variant="dark"
+              className="h-9 sm:h-10 lg:h-11 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}

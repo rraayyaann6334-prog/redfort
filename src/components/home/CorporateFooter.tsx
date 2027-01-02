@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { COMPANY_CONTACT } from "@/data/companyContact";
+import { RedfortWordmark } from "@/components/RedfortWordmark";
 
 /**
  * STAGE 7.4 — Luxury Corporate Footer
@@ -26,16 +26,8 @@ export function CorporateFooter() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 lg:gap-12 pb-12 lg:pb-14 border-b border-[#A77B48]/20">
           {/* Column 1 — Company (centred on mobile) */}
           <div className="col-span-2 lg:col-span-1 text-center lg:text-left flex flex-col items-center lg:items-start">
-            <Link href="/" className="inline-block mb-5">
-              <div className="relative h-10 w-32">
-                <Image
-                  src="/brand/redfort-logo.png"
-                  alt="REDFORT Wood Works LLC OPC"
-                  fill
-                  sizes="128px"
-                  className="object-contain object-left brightness-0 invert opacity-95"
-                />
-              </div>
+            <Link href="/" className="inline-block mb-4">
+              <RedfortWordmark variant="ivory" className="h-10 w-auto" />
             </Link>
             <p className="text-[11px] tracking-[0.18em] uppercase text-[#A77B48] mb-3">
               {COMPANY_CONTACT.legalName}
