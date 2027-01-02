@@ -35,8 +35,8 @@ const SERVICES: ServiceCategory[] = [
     description:
       "Authentic Arabian wooden craftsmanship, including Barasti structures, palm-leaf shelters and traditional outdoor spaces that reflect timeless character.",
     ctaLabel: "Explore Traditional Works",
-    heroImage: "/images/phase2/villa-courtyard-main.webp",
-    heroAlt: "Traditional Arabian timber pergola courtyard with palm-leaf roofing and rope-bound columns",
+    heroImage: "/images/phase2/royal-barasti-villa.webp",
+    heroAlt: "Royal traditional Barasti villa with carved wooden entrance, thatched pergola, cabana swing, swimming pool and timber decking",
     featuredImage: "/images/phase2/detail-heritage-rope.webp",
     featuredAlt: "Close-up of traditional rope-binding and timber joinery",
     gallery: [
