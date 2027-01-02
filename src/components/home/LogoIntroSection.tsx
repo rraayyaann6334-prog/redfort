@@ -7,10 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL_FRAMES = 180;
-const BASE_DIR = "/frames/brand-hero-v2";
-const FRAME_PATH = (index: number) =>
-  `${BASE_DIR}/frame_${String(index + 1).padStart(3, "0")}.webp`;
-const FINAL_SRC = `${BASE_DIR}/final.webp`;
+const DESKTOP_DIR = "/frames/brand-hero-v2";
+const MOBILE_DIR = "/frames/brand-hero-mobile";
 
 /**
  * SECTION 1 — Cinematic Scroll-Controlled Brand Hero (`redfort-hero.mp4`)
@@ -38,6 +36,17 @@ export function LogoIntroSection() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const isPortraitDevice = window.innerWidth < window.innerHeight;
+    const isMobile = window.innerWidth < 768;
+    const baseDir = isPortraitDevice ? MOBILE_DIR : DESKTOP_DIR;
+    const framePath = (index: number) =>
+      `${baseDir}/frame_${String(index + 1).padStart(3, "0")}.webp`;
+    const finalSrc = `${baseDir}/final.webp`;
+
+    if (finalImgRef.current) {
+      finalImgRef.current.src = finalSrc;
+    }
+
     if (prefersReduced) {
       if (finalImgRef.current) {
         finalImgRef.current.style.opacity = "1";
@@ -45,7 +54,6 @@ export function LogoIntroSection() {
       return;
     }
 
-    const isMobile = window.innerWidth < 768;
     const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
     const loaded: boolean[] = new Array(TOTAL_FRAMES).fill(false);
 
@@ -148,7 +156,7 @@ export function LogoIntroSection() {
         }
         const img = new window.Image();
         img.decoding = "async";
-        img.src = FRAME_PATH(index);
+        img.src = framePath(index);
 
         const markReady = () => {
           if (isDisposed) {
@@ -248,7 +256,6 @@ export function LogoIntroSection() {
         />
         <img
           ref={finalImgRef}
-          src={FINAL_SRC}
           alt="REDFORT WOODWORKS"
           decoding="async"
           loading="eager"
